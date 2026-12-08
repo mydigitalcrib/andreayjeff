@@ -1,0 +1,728 @@
+<!doctype html>
+<!--
+  Andrea & Jeff: their media kit as an iPhone screen collage, in the iOS 26 "Liquid Glass" style.
+  data-holiday: "auto" shows the Christmas touches from 1 December to 6 January, "on" always, "off" never.
+  data-contact-user + data-contact-domain (on <body>): Michelle's partnership email, in two halves so simple spam bots
+  don't find it; the page joins them. If either is empty, the contact buttons say "coming soon".
+  --x / --y / --w on the desktop pieces: where each one sits on big screens (left in %, top in px, width).
+-->
+<html lang="en" data-holiday="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andrea &amp; Jeff · Korean × Colombian Family Creators</title>
+    <meta name="description" content="Andrea &amp; Jeff (The Chus) create content that brings Korean and Colombian cultures together through comedy, family, travel and authentic storytelling. 2.25M+ community across all platforms." />
+    <meta name="theme-color" content="#0b1325" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://mydigitalcrib.github.io/andreayjeff/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mydigitalcrib.github.io/andreayjeff/" />
+    <meta property="og:title" content="Andrea &amp; Jeff · Korean × Colombian Family Creators" />
+    <meta property="og:description" content="Love. Culture. Family. Content that brings Korean and Colombian cultures together." />
+    <meta property="og:image" content="https://mydigitalcrib.github.io/andreayjeff/assets/img/share-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/os.css" />
+    <script>
+      // Before anything draws: the Christmas touches in season, and the entrance animations only while scripts run
+      // (if the scripts never arrive, everything shows after 2.5 s).
+      (function () {
+        var html = document.documentElement;
+        var mode = html.getAttribute('data-holiday');
+        var now = new Date();
+        var season = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+        if (mode === 'on' || (mode === 'auto' && season)) html.classList.add('holiday');
+        html.classList.add('js');
+        setTimeout(function () {
+          if (!html.classList.contains('ready')) html.classList.remove('js');
+        }, 2500);
+      })();
+    </script>
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/effects.js" defer></script>
+    <script src="assets/js/os.js" defer></script>
+    <script src="assets/js/holiday.js" defer></script>
+  </head>
+  <body data-contact-user="michelle.s" data-contact-domain="stride-social.com">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <!-- The heart from the media kit: half navy (Korea), half red (Colombia). -->
+      <symbol id="heart" viewBox="0 0 32 28">
+        <path d="M16 6 14.5 11 17 14 15 19 16 27C6 19 1 14 1 8.2 1 4 4.2 1 8.2 1 11.6 1 14.4 3 16 6Z" fill="#0047a0" />
+        <path d="M16 6 14.5 11 17 14 15 19 16 27C26 19 31 14 31 8.2 31 4 27.8 1 23.8 1 20.4 1 17.6 3 16 6Z" fill="#cd2e3a" />
+      </symbol>
+      <!-- Taegeuk from the Korean flag: red above, blue below, red's round side on the left. -->
+      <symbol id="taegeuk" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="50" fill="#0047a0" />
+        <path d="M0 50A50 50 0 0 1 100 50A25 25 0 0 0 50 50A25 25 0 0 1 0 50Z" fill="#cd2e3a" />
+      </symbol>
+      <!-- Colombia's flag in a circle: yellow (half), blue, red. -->
+      <symbol id="colombia" viewBox="0 0 100 100">
+        <clipPath id="colombia-clip"><circle cx="50" cy="50" r="50" /></clipPath>
+        <g clip-path="url(#colombia-clip)">
+          <rect width="100" height="50" fill="#fcd116" />
+          <rect y="50" width="100" height="25" fill="#003893" />
+          <rect y="75" width="100" height="25" fill="#ce1126" />
+        </g>
+      </symbol>
+      <!-- The four trigrams of the Korean flag: geon, gam, ri, gon. -->
+      <symbol id="tri-geon" viewBox="0 0 30 24"><path d="M0 0h30v5H0zM0 9.5h30v5H0zM0 19h30v5H0z" fill="currentColor" /></symbol>
+      <symbol id="tri-gam" viewBox="0 0 30 24"><path d="M0 0h13v5H0zM17 0h13v5H17zM0 9.5h30v5H0zM0 19h13v5H0zM17 19h13v5H17z" fill="currentColor" /></symbol>
+      <symbol id="tri-ri" viewBox="0 0 30 24"><path d="M0 0h30v5H0zM0 9.5h13v5H0zM17 9.5h13v5H17zM0 19h30v5H0z" fill="currentColor" /></symbol>
+      <symbol id="tri-gon" viewBox="0 0 30 24"><path d="M0 0h13v5H0zM17 0h13v5H17zM0 9.5h13v5H0zM17 9.5h13v5H17zM0 19h13v5H0zM17 19h13v5H17z" fill="currentColor" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <circle cx="4.5" cy="6" r="1.4" fill="currentColor" /><circle cx="4.5" cy="12" r="1.4" fill="currentColor" /><circle cx="4.5" cy="18" r="1.4" fill="currentColor" />
+      </symbol>
+      <symbol id="people" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="16.5" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14 14.2c.8-.4 1.6-.6 2.5-.6 2.7 0 4.5 1.8 4.5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ig" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.9" />
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9" />
+        <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
+      </symbol>
+      <symbol id="tt" viewBox="0 0 24 24">
+        <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.6 2.6 2.4 4.3 5 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="fb" viewBox="0 0 24 24">
+        <path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H9v3h2.5V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="yt" viewBox="0 0 24 24">
+        <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.9" />
+        <path d="m10.5 9.5 4 2.5-4 2.5Z" fill="currentColor" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9" />
+        <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="photos" viewBox="0 0 24 24">
+        <g fill="currentColor">
+          <ellipse cx="12" cy="6.5" rx="2.6" ry="4.2" opacity=".9" /><ellipse cx="12" cy="17.5" rx="2.6" ry="4.2" opacity=".9" />
+          <ellipse cx="6.5" cy="12" rx="4.2" ry="2.6" opacity=".9" /><ellipse cx="17.5" cy="12" rx="4.2" ry="2.6" opacity=".9" />
+        </g>
+      </symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <circle cx="16" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="8" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="wifi" viewBox="0 0 24 24">
+        <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.4a9.5 9.5 0 0 1 13 0M8.6 15.7a5 5 0 0 1 6.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <circle cx="12" cy="19" r="1.5" fill="currentColor" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z" fill="currentColor" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor" /></symbol>
+      <!-- iPhone-style (SF Symbols-like) icons for the status bar, tab bar and menus. -->
+      <symbol id="house" viewBox="0 0 24 24"><path d="M12 3.2 2.8 11a1 1 0 0 0 1.3 1.5l.9-.7V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1v-8.2l.9.7A1 1 0 0 0 21.2 11Z" fill="currentColor" /></symbol>
+      <symbol id="heart-fill" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.1 1.6-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z" fill="currentColor" /></symbol>
+      <symbol id="people-fill" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.6" fill="currentColor" /><circle cx="17" cy="9" r="2.8" fill="currentColor" opacity=".7" />
+        <path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6c0 .6-.4 1-1 1h-11c-.6 0-1-.4-1-1Z" fill="currentColor" />
+        <path d="M16.4 13.6c2.9 0 5.1 1.9 5.1 4.9 0 .5-.4.9-.9.9h-3.7c.1-2.2-.6-4.2-2.2-5.4.5-.3 1.1-.4 1.7-.4Z" fill="currentColor" opacity=".7" />
+      </symbol>
+      <symbol id="chart-pie" viewBox="0 0 24 24"><path d="M11 3.1A9 9 0 1 0 20.9 13H11Z" fill="currentColor" /><path d="M13 2.1V11h8.9A9 9 0 0 0 13 2.1Z" fill="currentColor" opacity=".7" /></symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M9 4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6h4a2 2 0 0 1 2 2v3.5H3V8a2 2 0 0 1 2-2h4Zm1.6 0V6h2.8V4.5Z" fill="currentColor" fill-rule="evenodd" />
+        <path d="M3 13h7v1.2a.8.8 0 0 0 .8.8h2.4a.8.8 0 0 0 .8-.8V13h7v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="currentColor" />
+      </symbol>
+      <symbol id="signal" viewBox="0 0 24 20"><g fill="currentColor"><rect x="1" y="13" width="4" height="6" rx="1.2" /><rect x="7" y="9" width="4" height="10" rx="1.2" /><rect x="13" y="5" width="4" height="14" rx="1.2" /><rect x="19" y="1" width="4" height="18" rx="1.2" /></g></symbol>
+      <symbol id="battery" viewBox="0 0 30 14">
+        <rect x=".75" y=".75" width="25" height="12.5" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.5" />
+        <rect x="2.7" y="2.7" width="17.5" height="8.6" rx="2.1" fill="currentColor" />
+        <path d="M27.6 4.7v4.6c.9-.3 1.6-1.2 1.6-2.3s-.7-2-1.6-2.3Z" fill="currentColor" fill-opacity=".45" />
+      </symbol>
+      <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="xmark" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+    </svg>
+
+    <!-- The iPhone status bar: the time in Vancouver (tap it to go back to the top, like on an iPhone), the Dynamic
+         Island (tap it for the sections; little messages pop out of it too), then signal, Wi-Fi and battery. -->
+    <header class="statusbar" data-bar>
+      <a class="statusbar__time" href="#top" data-clock title="Time in Vancouver, where Andrea &amp; Jeff live">Vancouver</a>
+      <div class="island" data-island>
+        <button class="island__pill" type="button" aria-expanded="false" aria-controls="island-menu" data-island-toggle>
+          <svg class="island__lead" aria-hidden="true"><use href="#heart" /></svg>
+          <span class="visually-hidden">Sections</span>
+          <span class="island__trail" aria-hidden="true"><span class="island__count holiday-only" data-countdown-short></span><span class="island__aj">A&amp;J</span></span>
+        </button>
+        <nav class="island__menu" id="island-menu" aria-label="Sections" data-island-menu hidden>
+          <p class="island__head">
+            <svg aria-hidden="true"><use href="#heart" /></svg>
+            <span><strong>Andrea &amp; Jeff</strong><span class="island__sub holiday-only" data-countdown></span></span>
+          </p>
+          <div class="island__links" data-nav>
+            <a href="#about">About</a>
+            <a href="#community">Community</a>
+            <a href="#audience">Audience</a>
+            <a href="#why">Why us</a>
+            <a href="#partners">Partners</a>
+            <a href="#plan">Plan</a>
+          </div>
+          <a class="island__mail" href="#work" data-contact-link><svg aria-hidden="true"><use href="#mail" /></svg>Email Michelle</a>
+        </nav>
+      </div>
+      <span class="statusbar__icons" aria-hidden="true">
+        <svg class="statusbar__signal"><use href="#signal" /></svg>
+        <svg class="statusbar__wifi"><use href="#wifi" /></svg>
+        <svg class="statusbar__battery"><use href="#battery" /></svg>
+      </span>
+    </header>
+
+    <!-- The Colombian winter-night picture (a snowy colonial town square) stays on screen behind the whole page; the
+         Korean night, Audience and the bands cover it, so it shows from Why us down to the very end. -->
+    <div class="page">
+    <div class="night__wall night__wall--co" aria-hidden="true"></div>
+
+    <main id="main">
+      <!-- The Korean part of the page (top, About, Community) sits on one winter-night wallpaper that stays put while
+           you scroll through it. -->
+      <div class="night" data-night>
+      <div class="night__wall" aria-hidden="true"></div>
+
+      <!-- 1. The desktop -->
+      <section class="desk" id="top" aria-labelledby="hero-title">
+        <div class="desk__in" data-desk>
+          <div class="desk__title" style="--x: 0%; --y: 24px; --w: 56%">
+          <h1 class="headline" id="hero-title">
+            <span class="headline__l">Korean <span class="headline__x">×</span></span>
+            <span class="headline__l"><span class="sel">Colombian</span></span>
+            <span class="headline__l"><span class="pixel">Family</span><span class="visually-hidden"> creators</span></span>
+          </h1>
+
+          <p class="desk__sub">
+            <span class="desk__flags"><svg class="flag-dot" aria-hidden="true"><use href="#taegeuk" /></svg><svg class="flag-dot" aria-hidden="true"><use href="#colombia" /></svg> Vancouver, Canada · @andreayjeff</span>
+            Family creators bringing <strong>Korean and Colombian cultures together</strong> through comedy, family, travel and
+            authentic storytelling.
+          </p>
+          </div>
+
+          <div class="notif desk__item" style="--x: 60%; --y: 0px; --w: 380px; --i: 1" data-drag role="status">
+            <svg class="notif__icon" aria-hidden="true"><use href="#heart" /></svg>
+            <p class="notif__title" data-greeting-box><span data-greeting>Andrea &amp; Jeff</span></p>
+            <p class="notif__time">now</p>
+            <p class="notif__body">Love. Culture. Family. 2.25M people follow along.</p>
+          </div>
+
+          <nav class="menu-pop desk__item desk__menu" style="--x: 58%; --y: 118px; --w: 250px; --i: 2" data-drag aria-label="Shortcuts">
+            <a href="#about"><svg aria-hidden="true"><use href="#globe" /></svg>Meet Andrea &amp; Jeff</a>
+            <a href="#community"><svg aria-hidden="true"><use href="#people" /></svg>Our community<kbd>2.25M</kbd></a>
+            <a href="#audience"><svg aria-hidden="true"><use href="#list" /></svg>Who's watching</a>
+            <a href="#partners"><svg aria-hidden="true"><use href="#photos" /></svg>Brands we've worked with</a>
+            <hr />
+            <a href="#plan"><svg aria-hidden="true"><use href="#sliders" /></svg>Plan a campaign…</a>
+            <a href="#work" data-contact-link><svg aria-hidden="true"><use href="#mail" /></svg>Email Michelle…</a>
+          </nav>
+
+          <a class="folder folder--kr desk__item" href="#about" style="--x: 80%; --y: 118px; --i: 3" data-drag>
+            <span class="folder__icon"><svg class="folder__glyph" aria-hidden="true"><use href="#taegeuk" /></svg></span>
+            <span class="folder__name">Korea</span>
+          </a>
+          <a class="folder folder--co desk__item" href="#audience" style="--x: 90%; --y: 118px; --i: 4" data-drag>
+            <span class="folder__icon" aria-hidden="true"></span>
+            <span class="folder__name">Colombia</span>
+          </a>
+
+          <div class="cc desk__item" style="--x: 79%; --y: 236px; --w: 220px; --i: 5" data-drag role="group" aria-label="Control Center">
+            <a class="cc__row" href="#about">
+              <span class="cc__dot cc__dot--plain"><svg aria-hidden="true"><use href="#globe" /></svg></span>
+              <span class="cc__txt"><strong>Languages</strong><span>EN · ES · KO</span></span>
+            </a>
+            <a class="cc__row" href="#plan">
+              <span class="cc__dot cc__dot--green"><svg aria-hidden="true"><use href="#check" /></svg></span>
+              <span class="cc__txt"><strong>Open to</strong><span>new partnerships</span></span>
+            </a>
+          </div>
+
+          <a class="widget widget--list desk__item" href="#why" style="--x: 58%; --y: 400px; --w: 196px; --i: 6" data-drag>
+            <span class="widget__top"><span class="widget__ico"><svg aria-hidden="true"><use href="#list" /></svg></span><span class="widget__count">5</span></span>
+            <span class="widget__name">Why brands work with us</span>
+            <span class="widget__line">Bilingual content</span>
+            <span class="widget__line">Viral storytelling</span>
+            <span class="widget__line">Cross-cultural audience</span>
+          </a>
+
+          <div class="win win--preview desk__item" style="--x: 0%; --y: 572px; --w: 52%; --i: 8" data-drag data-win>
+            <div class="win__bar" data-drag-handle>
+              <span class="win__title">Hanbok day.jpg</span>
+            </div>
+            <div class="win__body win__body--photo">
+              <button class="zoomable" type="button" data-zoom aria-label="See the photo bigger: Andrea and Jeff in hanbok under a cherry tree in bloom">
+                <img src="assets/img/hanbok-1352.jpg" srcset="assets/img/hanbok-800.jpg 800w, assets/img/hanbok-1352.jpg 1352w" sizes="(min-width: 1100px) 52vw, 94vw" width="1352" height="901" alt="Andrea and Jeff in traditional Korean hanbok under a cherry tree in bloom" data-full="assets/img/hanbok-1352.jpg" fetchpriority="high" />
+              </button>
+              <div class="player" data-player>
+                <span class="player__art" aria-hidden="true"><svg><use href="#heart" /></svg></span>
+                <span class="player__txt"><strong>Love, Culture, Family</strong><span>Andrea &amp; Jeff · music box</span></span>
+                <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <button class="player__b" type="button" aria-label="Play a little music box tune" aria-pressed="false" data-play><svg aria-hidden="true"><use href="#play" /></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <button class="bubble desk__item" type="button" style="--x: 46%; --y: 584px; --i: 9" data-drag data-bubble aria-label="Say hello in another language">
+            <span data-bubble-text>Hello! 👋</span>
+          </button>
+
+          <span class="spinner desk__item" style="--x: 56%; --y: 660px; --i: 10" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+
+          <div class="alert desk__item" style="--x: 62%; --y: 620px; --w: 250px; --i: 11" data-drag data-alert role="group" aria-labelledby="alert-title">
+            <svg class="alert__icon" aria-hidden="true"><use href="#heart" /></svg>
+            <p class="alert__title" id="alert-title">Work with Andrea &amp; Jeff?</p>
+            <p class="alert__body">Partnerships go through Michelle, their Talent Manager at Stride Talent.</p>
+            <a class="alert__btn alert__btn--blue" href="#plan">Plan a campaign</a>
+            <a class="alert__btn alert__btn--pink" href="#work" data-contact-link>Email Michelle</a>
+            <button class="alert__btn" type="button" data-alert-close>Not now</button>
+          </div>
+
+          <div class="file desk__item" style="--x: 84%; --y: 560px; --i: 12" data-drag>
+            <span class="file__doc" aria-hidden="true"><img src="assets/img/wedding.jpg" alt="" width="427" height="640" /></span>
+            <div class="ctx" role="menu" aria-label="Wedding photo">
+              <button type="button" role="menuitem" data-ctx="open">Open<svg aria-hidden="true"><use href="#expand" /></svg></button>
+              <button type="button" role="menuitem" data-ctx="photos">Show in Photos<svg aria-hidden="true"><use href="#photos" /></svg></button>
+              <button type="button" role="menuitem" data-ctx="copy">Copy Link<svg aria-hidden="true"><use href="#link" /></svg></button>
+            </div>
+            <span class="file__name">Wedding</span>
+          </div>
+
+          <a class="folder folder--scroll desk__item desk__scroll" href="#about" style="--x: 86%; --y: 880px; --i: 13">
+            <span class="folder__icon"><svg class="folder__glyph" aria-hidden="true"><use href="#chevron-down" /></svg></span>
+            <span class="folder__name">Scroll</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. About (Korean): Notes + Photos -->
+      <section class="zone zone--kr" id="about">
+        <div class="zone__in zone__in--two">
+          <article class="win notes-win reveal" data-win>
+            <div class="win__bar">
+              <span class="win__title"><span class="native" lang="ko">소개</span> Notes</span>
+            </div>
+            <div class="win__body notes">
+              <p class="notes__date">Vancouver, Canada · English · Spanish · Korean</p>
+              <h2 class="notes__title">Meet <span class="sel sel--kr">Andrea &amp; Jeff</span></h2>
+              <p class="notes__lede" data-ink>
+                An international couple sharing their fun, real, and inspiring journey through <span class="red">love</span>,
+                <span class="red">culture</span> and <span class="red">everyday life</span>.
+              </p>
+              <ul class="tags" role="list">
+                <li>#InternationalCouple</li>
+                <li>#CulturalDiversity</li>
+                <li>#FunAndRelatable</li>
+              </ul>
+              <p class="trigrams" aria-hidden="true"><svg><use href="#tri-geon" /></svg><svg><use href="#tri-gam" /></svg><svg><use href="#tri-ri" /></svg><svg><use href="#tri-gon" /></svg></p>
+              <h3 class="notes__h">Content that connects cultures</h3>
+              <p>We create content that bridges the gap between Korea and Colombia, reaching a global audience that loves authentic stories. We speak <strong>English, Spanish and Korean</strong>.</p>
+              <div class="hello" role="group" aria-label="Say hello in our three languages">
+                <span class="segmented segmented--small">
+                  <button type="button" data-hello="Hello!" aria-pressed="true">EN</button>
+                  <button type="button" data-hello="¡Hola!" aria-pressed="false">ES</button>
+                  <button type="button" data-hello="안녕하세요!" lang="ko" aria-pressed="false">KO</button>
+                </span>
+                <span class="hello__word" aria-live="polite" data-hello-word>Hello!</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="win photosapp reveal" data-win>
+            <div class="win__bar">
+              <span class="win__title">Photos</span>
+            </div>
+            <div class="win__body photosapp__body">
+              <nav class="photosapp__side" aria-label="Albums">
+                <p class="photosapp__group">Library</p>
+                <button type="button" data-album-tab="all" aria-pressed="true"><svg aria-hidden="true"><use href="#photos" /></svg>All photos</button>
+                <button type="button" data-album-tab="hanbok" aria-pressed="false"><svg aria-hidden="true"><use href="#taegeuk" /></svg>Hanbok</button>
+                <button type="button" data-album-tab="wedding" aria-pressed="false"><svg aria-hidden="true"><use href="#heart" /></svg>Favorites</button>
+              </nav>
+              <div class="photosapp__main">
+                <p class="photosapp__date"><strong>Andrea &amp; Jeff</strong> <span data-album-count>3 photos</span></p>
+                <ul class="photosapp__grid" role="list">
+                  <li data-album="hanbok">
+                    <button class="zoomable" type="button" data-zoom aria-label="See the photo bigger: hanbok under the cherry blossoms">
+                      <img src="assets/img/hanbok-800.jpg" width="800" height="533" loading="lazy" alt="Andrea and Jeff in hanbok under a cherry tree in bloom" data-full="assets/img/hanbok-1352.jpg" />
+                    </button>
+                  </li>
+                  <li data-album="hanbok">
+                    <button class="zoomable" type="button" data-zoom aria-label="See the photo bigger: hanbok at a tea table">
+                      <img src="assets/img/hanbok-bw.jpg" width="480" height="480" loading="lazy" alt="Andrea and Jeff in hanbok, sitting on either side of a low tea table" data-full="assets/img/hanbok-bw.jpg" />
+                    </button>
+                  </li>
+                  <li data-album="wedding">
+                    <button class="zoomable" type="button" data-zoom aria-label="See the photo bigger: their wedding day" id="photo-wedding">
+                      <img src="assets/img/wedding.jpg" width="427" height="640" loading="lazy" alt="Andrea resting her head on Jeff's shoulder on their wedding day, holding a bouquet" data-full="assets/img/wedding.jpg" />
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Community (Korean): a home screen -->
+      <section class="zone zone--kr zone--kr-alt" id="community">
+        <div class="zone__in">
+          <header class="zone__head reveal">
+            <p class="zone__kicker"><span class="native" lang="ko">커뮤니티</span> Real numbers. Real people.</p>
+            <h2 class="zone__title">Our <span class="pixel">community</span></h2>
+          </header>
+          <div class="home reveal">
+            <ul class="home__apps" role="list">
+              <li>
+                <a class="app" href="https://www.instagram.com/andreayjeff/" target="_blank" rel="noopener" data-tilt>
+                  <span class="app__icon app__icon--ig"><svg aria-hidden="true"><use href="#ig" /></svg><span class="app__badge">973K</span></span>
+                  <span class="app__name">Instagram</span>
+                </a>
+              </li>
+              <li>
+                <a class="app" href="https://www.tiktok.com/@andreayjeff" target="_blank" rel="noopener" data-tilt>
+                  <span class="app__icon app__icon--tt"><svg aria-hidden="true"><use href="#tt" /></svg><span class="app__badge">712K</span></span>
+                  <span class="app__name">TikTok</span>
+                </a>
+              </li>
+              <li>
+                <a class="app" href="https://www.facebook.com/p/AndreayJeff-61553738523555/" target="_blank" rel="noopener" data-tilt>
+                  <span class="app__icon app__icon--fb"><svg aria-hidden="true"><use href="#fb" /></svg><span class="app__badge">524K</span></span>
+                  <span class="app__name">Facebook</span>
+                </a>
+              </li>
+              <li>
+                <a class="app" href="https://www.youtube.com/@andreayjeff" target="_blank" rel="noopener" data-tilt>
+                  <span class="app__icon app__icon--yt"><svg aria-hidden="true"><use href="#yt" /></svg><span class="app__badge">43K</span></span>
+                  <span class="app__name">YouTube</span>
+                </a>
+              </li>
+            </ul>
+            <ul class="home__widgets" role="list">
+              <li class="stat stat--split">
+                <button class="stat__btn" type="button" data-split aria-expanded="false" aria-controls="split-community">
+                  <span class="stat__label"><svg aria-hidden="true"><use href="#people" /></svg>Community</span>
+                  <span class="stat__num" data-count="2.25" data-decimals="2" data-suffix="M+">2.25M+</span>
+                  <span class="stat__note">Across all platforms <span class="stat__hint">· tap to split</span></span>
+                </button>
+                <ul class="minibars" id="split-community" role="list">
+                  <li style="--v: 973"><span>Instagram</span><span class="minibars__bar"></span><span>973K</span></li>
+                  <li style="--v: 712"><span>TikTok</span><span class="minibars__bar"></span><span>712K</span></li>
+                  <li style="--v: 524"><span>Facebook</span><span class="minibars__bar"></span><span>524K</span></li>
+                  <li style="--v: 43"><span>YouTube</span><span class="minibars__bar"></span><span>43K</span></li>
+                </ul>
+              </li>
+              <li class="stat">
+                <span class="stat__label"><svg aria-hidden="true"><use href="#play" /></svg>Views</span>
+                <span class="stat__num" data-count="100" data-suffix="M+">100M+</span>
+                <span class="stat__note">Total content views</span>
+              </li>
+              <li class="stat">
+                <span class="stat__label"><svg aria-hidden="true"><use href="#globe" /></svg>Monthly reach</span>
+                <span class="stat__num" data-count="20" data-suffix="M+">20M+</span>
+                <span class="stat__note">Accounts reached</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- Where the Korean half of the page meets the Colombian half -->
+      <div class="seam" role="img" aria-label="Love, culture, family: Korea and Colombia">
+        <div class="vmarquee vmarquee--kr" data-vmarquee data-dir="-1" aria-hidden="true">
+          <div class="vmarquee__track">
+            <span class="vmarquee__item"><span class="ko" lang="ko">사랑</span> Love <i>✦</i> <span class="ko" lang="ko">문화</span> Culture <i>✦</i> <span class="ko" lang="ko">가족</span> Family <i>✦</i> <span class="ko" lang="ko">한국</span> Korea <i>✦</i></span>
+          </div>
+        </div>
+        <div class="vmarquee vmarquee--co" data-vmarquee data-dir="1" aria-hidden="true">
+          <div class="vmarquee__track">
+            <span class="vmarquee__item">Amor <i>✦</i> Cultura <i>✦</i> Familia <i>✦</i> Colombia <i>✦</i> <span class="holiday-only">¡Feliz Navidad! <i>✦</i></span></span>
+          </div>
+        </div>
+        <span class="seam__mid" aria-hidden="true">
+          <svg class="seam__dot"><use href="#taegeuk" /></svg><span class="seam__x">×</span><svg class="seam__dot"><use href="#colombia" /></svg>
+        </span>
+      </div>
+
+      <!-- 4. Audience (Colombian): a Screen Time-style window -->
+      <section class="zone zone--co-blue" id="audience">
+        <div class="zone__in">
+          <article class="win win--wide reveal" data-win>
+            <div class="win__bar">
+              <span class="win__title"><span class="native" lang="es">Nuestra audiencia</span> Audience</span>
+            </div>
+            <div class="win__body audience">
+              <div class="audience__head">
+                <h2 class="zone__title zone__title--sm">Who's <span class="pixel">watching</span></h2>
+                <p>A community of mostly women aged 25 to 44, who love family, culture and real stories.</p>
+              </div>
+              <div class="audience__charts">
+                <div class="chart" data-spotlight>
+                  <p class="chart__title">Gender</p>
+                  <div class="ring" aria-hidden="true">
+                    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" class="ring__track" /><circle cx="60" cy="60" r="48" class="ring__arc" pathLength="100" /></svg>
+                    <span class="ring__num">80%</span>
+                    <span class="ring__sub">women</span>
+                  </div>
+                  <div class="split" role="group" aria-label="Gender split">
+                    <button class="split__a" type="button" style="--w: 80%" data-readout="80% of the audience are women"><span class="visually-hidden">Women, 80%</span></button>
+                    <button class="split__b" type="button" style="--w: 20%" data-readout="20% of the audience are men"><span class="visually-hidden">Men, 20%</span></button>
+                  </div>
+                  <dl class="split__legend">
+                    <div><dt><span class="dot dot--a"></span>Women</dt><dd>80%</dd></div>
+                    <div><dt><span class="dot dot--b"></span>Men</dt><dd>20%</dd></div>
+                  </dl>
+                </div>
+                <div class="chart" data-spotlight>
+                  <p class="chart__title">Age</p>
+                  <ul class="bars" role="list">
+                    <li><button type="button" data-readout="43% are 25 to 34 years old"><span class="bars__label">25–34</span><span class="bars__track"><span class="bars__fill" style="--w: 43%"></span></span><span class="bars__val">43%</span></button></li>
+                    <li><button type="button" data-readout="31% are 35 to 44 years old"><span class="bars__label">35–44</span><span class="bars__track"><span class="bars__fill" style="--w: 31%"></span></span><span class="bars__val">31%</span></button></li>
+                    <li><button type="button" data-readout="26% are 18 to 24 years old"><span class="bars__label">18–24</span><span class="bars__track"><span class="bars__fill" style="--w: 26%"></span></span><span class="bars__val">26%</span></button></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="readout" role="status" data-readout-out>Tap a bar to read it out.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- The Colombian part (Why us, Partners, Plan, Let's work together, then the footer): on the Colombian night
+           picture (see the top of <main>). -->
+      <div class="night night--co" data-night>
+
+      <!-- 5. Why brands work with us (Colombian): Reminders -->
+      <section class="zone zone--co-cream" id="why">
+        <div class="zone__in">
+          <article class="win win--mid reveal" data-win>
+            <div class="win__bar">
+              <span class="win__title"><span class="native" lang="es">¿Por qué nosotros?</span> Reminders</span>
+            </div>
+            <div class="win__body reminders">
+              <div class="reminders__head">
+                <h2 class="reminders__title">Why brands work with us</h2>
+                <span class="reminders__count" data-rem-count aria-hidden="true">5</span>
+              </div>
+              <p class="reminders__lead">We partner with brands that align with our values and bring real value to our community. <span class="reminders__tip needs-js">Tick them off as you read.</span></p>
+              <ul class="reminders__list" role="list" data-reminders>
+                <li><button type="button" class="rem" aria-pressed="false"><span class="rem__circle" aria-hidden="true"><svg><use href="#check" /></svg></span><span class="rem__txt"><strong>Bilingual content</strong><span>We communicate in English, Spanish and Korean.</span></span></button></li>
+                <li><button type="button" class="rem" aria-pressed="false"><span class="rem__circle" aria-hidden="true"><svg><use href="#check" /></svg></span><span class="rem__txt"><strong>Viral storytelling</strong><span>Short-form videos that entertain, inspire and create real impact.</span></span></button></li>
+                <li><button type="button" class="rem" aria-pressed="false"><span class="rem__circle" aria-hidden="true"><svg><use href="#check" /></svg></span><span class="rem__txt"><strong>Cross-cultural audience</strong><span>We connect two amazing cultures with authenticity.</span></span></button></li>
+                <li><button type="button" class="rem" aria-pressed="false"><span class="rem__circle" aria-hidden="true"><svg><use href="#check" /></svg></span><span class="rem__txt"><strong>Family friendly</strong><span>Positive, relatable and trusted content for all ages.</span></span></button></li>
+                <li><button type="button" class="rem" aria-pressed="false"><span class="rem__circle" aria-hidden="true"><svg><use href="#check" /></svg></span><span class="rem__txt"><strong>Professional content</strong><span>High-quality videos with creative ideas and great execution.</span></span></button></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Partners (Colombian): the Files app -->
+      <section class="zone zone--co-yellow" id="partners">
+        <div class="zone__in zone__in--partners">
+          <article class="win win--wide reveal" data-win>
+            <div class="win__bar win__bar--finder">
+              <span class="win__title"><span class="native" lang="es">Marcas aliadas</span> Files</span>
+              <label class="finder__search needs-js">
+                <svg aria-hidden="true"><use href="#search" /></svg>
+                <input type="search" placeholder="Search" aria-label="Search the brands" data-brand-filter />
+              </label>
+            </div>
+            <div class="win__body finder">
+              <h2 class="finder__title">Brands we've partnered with</h2>
+              <ul class="finder__grid" role="list" data-brands>
+                <li data-brand="temu"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/temu.png" alt="" loading="lazy" /></span><span class="finder__name">Temu</span></li>
+                <li data-brand="samsung"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/samsung.png" alt="" loading="lazy" /></span><span class="finder__name">Samsung</span></li>
+                <li data-brand="warner music group wmg"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/warner-music-group.png" alt="" loading="lazy" /></span><span class="finder__name">Warner Music Group</span></li>
+                <li data-brand="miniso"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/miniso.png" alt="" loading="lazy" /></span><span class="finder__name">Miniso</span></li>
+                <li data-brand="tiktok"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/tiktok.png" alt="" loading="lazy" /></span><span class="finder__name">TikTok</span></li>
+                <li data-brand="maxi-cosi maxi cosi"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/maxi-cosi.png" alt="" loading="lazy" /></span><span class="finder__name">Maxi-Cosi</span></li>
+                <li data-brand="capcut"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/capcut.png" alt="" loading="lazy" /></span><span class="finder__name">CapCut</span></li>
+                <li data-brand="banco caja social"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/banco-caja-social.png" alt="" loading="lazy" /></span><span class="finder__name">Banco Caja Social</span></li>
+                <li data-brand="dairy ring"><span class="finder__file" aria-hidden="true"><img src="assets/img/brands/dairy-ring.png" alt="" loading="lazy" /></span><span class="finder__name">Dairy Ring</span></li>
+              </ul>
+              <p class="finder__empty" data-brands-empty hidden>No brand by that name here yet.</p>
+            </div>
+            <p class="finder__status"><span data-brands-count>9 items</span> · + many more</p>
+          </article>
+          <blockquote class="sticky reveal">
+            <p data-ink>We're always excited to create <span class="red">authentic campaigns</span> that connect with audiences <span class="red">around the world</span>.</p>
+            <footer>Let's create something amazing!</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 7. Plan a campaign (Colombian): Settings. The brief goes to Michelle. -->
+      <section class="zone zone--co-plan" id="plan">
+        <div class="zone__in">
+          <article class="win win--wide reveal" data-win>
+            <div class="win__bar">
+              <span class="win__title"><span class="native" lang="es">Planea tu campaña</span> Settings</span>
+            </div>
+            <div class="win__body settings">
+              <div class="settings__head">
+                <h2 class="zone__title zone__title--sm">Plan your <span class="pixel">campaign</span></h2>
+                <p>Pick where, what and when. We'll turn it into a short brief for Michelle, who manages Andrea &amp; Jeff's partnerships.</p>
+              </div>
+              <noscript><p class="plan__noscript">Turn on JavaScript to use the planner, or email Michelle below.</p></noscript>
+              <form class="planner needs-js" data-planner onsubmit="return false">
+                <div class="planner__groups">
+                  <fieldset class="group" data-spotlight>
+                    <legend>Where</legend>
+                    <div class="group__rows" data-group="where">
+                      <label class="switch"><span>Instagram Reels</span><input type="checkbox" value="Instagram Reels" checked /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>TikTok</span><input type="checkbox" value="TikTok" /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>Facebook</span><input type="checkbox" value="Facebook" /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>YouTube</span><input type="checkbox" value="YouTube" /><i aria-hidden="true"></i></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="group" data-spotlight>
+                    <legend>What</legend>
+                    <div class="group__rows" data-group="what">
+                      <label class="switch"><span>Christmas traditions</span><input type="checkbox" value="Christmas traditions" /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>Family moments</span><input type="checkbox" value="Family moments" checked /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>Food &amp; cooking</span><input type="checkbox" value="Food &amp; cooking" /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>Travel</span><input type="checkbox" value="Travel" /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>Culture &amp; language</span><input type="checkbox" value="Culture &amp; language" /><i aria-hidden="true"></i></label>
+                      <label class="switch"><span>Comedy</span><input type="checkbox" value="Comedy" /><i aria-hidden="true"></i></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="group" data-spotlight>
+                    <legend>When</legend>
+                    <div class="segmented" data-group="when">
+                      <label><input type="radio" name="when" value="this December" checked /><span>December</span></label>
+                      <label><input type="radio" name="when" value="around New Year" /><span>New Year</span></label>
+                      <label><input type="radio" name="when" value="in early 2027" /><span>Early 2027</span></label>
+                      <label><input type="radio" name="when" value="(timing to discuss)" /><span>Not sure yet</span></label>
+                    </div>
+                    <label class="field">
+                      <span>Your brand <em>(optional)</em></span>
+                      <input type="text" name="brand" autocomplete="organization" placeholder="Brand name" maxlength="80" />
+                    </label>
+                  </fieldset>
+                </div>
+                <div class="brief">
+                  <p class="brief__to">To: <strong>Michelle</strong> <span>Stride Talent</span></p>
+                  <p class="brief__bubble" aria-live="polite" data-summary></p>
+                  <div class="brief__actions">
+                    <a class="btn" href="#work" data-send>Send to Michelle</a>
+                    <button class="btn btn--ghost" type="button" data-copy-brief>Copy brief</button>
+                  </div>
+                  <p class="brief__fine">Nothing is sent from this page: "Send" opens your own email app with the brief filled in.</p>
+                </div>
+              </form>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. Let's work together: photo stack + Mail -->
+      <section class="zone" id="work">
+        <div class="zone__in zone__in--two zone__in--work">
+          <div class="work__photos reveal">
+            <div class="pstack" data-pstack>
+              <span class="pstack__word" aria-hidden="true"><span lang="ko">사랑</span> Amor</span>
+              <button class="pstack__card" type="button" aria-label="Next photo">
+                <img src="assets/img/wedding.jpg" width="427" height="640" loading="lazy" alt="Andrea resting her head on Jeff's shoulder on their wedding day, holding a bouquet" />
+              </button>
+              <button class="pstack__card" type="button" aria-label="Next photo">
+                <img src="assets/img/hanbok-800.jpg" width="800" height="533" loading="lazy" alt="Andrea and Jeff in hanbok under a cherry tree in bloom" />
+              </button>
+              <button class="pstack__card" type="button" aria-label="Next photo">
+                <img src="assets/img/hanbok-bw.jpg" width="480" height="480" loading="lazy" alt="Andrea and Jeff in hanbok at a low tea table" />
+              </button>
+            </div>
+            <p class="pstack__hint needs-js">Tap the photos to leaf through</p>
+          </div>
+
+          <article class="win mail reveal" data-win>
+            <div class="win__bar">
+              <span class="win__title">New Message</span>
+              <a class="mail__send" href="#work" data-contact aria-label="Email Michelle"><svg aria-hidden="true"><use href="#arrow-up" /></svg></a>
+            </div>
+            <div class="win__body mail__body">
+              <p class="mail__row"><span class="mail__key">To:</span> <span class="mail__chip">Michelle Salcedo</span> <span class="mail__addr" data-contact-show></span></p>
+              <p class="mail__row"><span class="mail__key">Subject:</span> Partnership with Andrea &amp; Jeff</p>
+              <div class="mail__text">
+                <p class="mail__kicker">Thank you for your interest</p>
+                <h2 class="mail__title">Let's work <span class="pixel">together</span></h2>
+                <p>
+                  We are currently open to new collaborations, partnerships and exciting projects. We're always excited to work
+                  with brands that value authentic stories, cultural connection and meaningful impact.
+                </p>
+                <p class="mail__sig">Partnerships are managed by <strong>Michelle Salcedo</strong>, Talent Manager at <strong>Stride Talent</strong>.</p>
+              </div>
+              <div class="mail__foot">
+                <a class="btn" href="#plan" data-contact>Email Michelle</a>
+                <a class="btn btn--ghost" href="#plan">Plan a campaign</a>
+              </div>
+              <dl class="info">
+                <div><dt>Based in</dt><dd>Vancouver, Canada</dd></div>
+                <div><dt>Languages</dt><dd>English · Spanish · Korean</dd></div>
+                <div><dt>Instagram &amp; TikTok</dt><dd>@andreayjeff</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+        <ul class="pillars zone__in" role="list">
+          <li class="reveal"><h3>Global reach</h3><p>Connecting audiences across the world.</p></li>
+          <li class="reveal"><h3>Authentic stories</h3><p>Real life, real experiences, real connection.</p></li>
+          <li class="reveal"><h3>Strong partnerships</h3><p>Building long-term relationships with amazing brands.</p></li>
+          <li class="reveal"><h3>Family values</h3><p>Positive, inclusive and family-friendly content.</p></li>
+        </ul>
+      </section>
+      </div>
+    </main>
+
+    <footer class="footer" data-night>
+      <svg class="footer__heart" aria-hidden="true"><use href="#heart" /></svg>
+      <p class="footer__greeting holiday-only">Happy holidays from our family to yours</p>
+      <p class="footer__motto">Love. Culture. Family. <span aria-hidden="true">|</span> <span class="kr">Korea</span> × <span class="co">Colombia</span></p>
+      <p class="footer__social">
+        <a href="https://www.instagram.com/andreayjeff/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#ig" /></svg></a>
+        <a href="https://www.tiktok.com/@andreayjeff" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#tt" /></svg></a>
+        <a href="https://www.facebook.com/p/AndreayJeff-61553738523555/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#fb" /></svg></a>
+        <a href="https://www.youtube.com/@andreayjeff" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#yt" /></svg></a>
+      </p>
+      <p class="footer__small">© 2026 Andrea &amp; Jeff · Partnerships through Stride Talent</p>
+    </footer>
+    </div>
+
+    <!-- The tab bar: floating Liquid Glass, like iOS 26. It shrinks while you scroll down and comes back when you
+         scroll up (or tap it). The round blue button beside it emails Michelle. -->
+    <nav class="tabbar" aria-label="Jump to" data-tabbar>
+      <div class="tabbar__tabs">
+        <a class="tab tab--home" href="#top"><svg aria-hidden="true"><use href="#house" /></svg><span>Home</span></a>
+        <a class="tab" href="#about"><svg aria-hidden="true"><use href="#heart-fill" /></svg><span>About</span></a>
+        <a class="tab" href="#community"><svg aria-hidden="true"><use href="#people-fill" /></svg><span>Community</span></a>
+        <a class="tab" href="#audience"><svg aria-hidden="true"><use href="#chart-pie" /></svg><span>Audience</span></a>
+        <a class="tab" href="#partners"><svg aria-hidden="true"><use href="#bag" /></svg><span>Partners</span></a>
+        <a class="tab" href="#plan"><svg aria-hidden="true"><use href="#sliders" /></svg><span>Plan</span></a>
+      </div>
+      <a class="tabbar__mail" href="#work" data-contact-link aria-label="Email Michelle"><svg aria-hidden="true"><use href="#mail" /></svg></a>
+    </nav>
+
+    <!-- Bigger photo view -->
+    <dialog class="lightbox" data-lightbox aria-label="Photo">
+      <div class="lightbox__bar">
+        <button class="glass-btn" type="button" data-lightbox-close aria-label="Close"><svg aria-hidden="true"><use href="#xmark" /></svg></button>
+        <span class="lightbox__caption" data-lightbox-caption></span>
+      </div>
+      <img alt="" data-lightbox-img />
+    </dialog>
+
+    <p class="toast" role="status" aria-live="polite" data-toast></p>
+  </body>
+</html>

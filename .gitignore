@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Michelle's private notes about the site (kept on her computer only)
+NOTES.md
