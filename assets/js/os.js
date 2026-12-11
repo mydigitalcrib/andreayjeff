@@ -1,5 +1,5 @@
-// Andrea & Jeff website: the iPhone screen. Status bar clock, the Dynamic Island menu, the floating tab bar, pieces you
-// can drag around on big screens, widgets and a little music box. Each piece is an extra: without scripts everything
+// Andrea & Jeff website: the iPhone (phones) and iPad (bigger screens) screen. Status bar clock, the Dynamic Island
+// menu, the tab bar / Dock, pieces you can drag around on big screens, widgets and a little music box. Each piece is an extra: without scripts everything
 // still shows.
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +15,7 @@
     el.classList.add(cls);
   };
   document.addEventListener('DOMContentLoaded', () => {
-    for (const run of [clock, island, tabBar, dragging, bubble, alertBox, contextMenu, reminders, brandFilter, albums, musicBox]) {
+    for (const run of [clock, island, tabBar, dragging, bubble, alertBox, contextMenu, reminders, brandFilter, albums, brandReels, musicBox]) {
       try {
         run();
       } catch (err) {
@@ -24,20 +24,37 @@
     }
   });
 
-  // --- Status bar clock: Andrea & Jeff's time in Vancouver, shown like an iPhone (3:25, no AM/PM) -----------------
+  // --- Status bar clock: Andrea & Jeff's time in Vancouver. An iPhone shows 3:25; an iPad adds AM/PM and the date
+  // (3:25 PM Fri Dec 11). The calendar widget shows the same day. ---------------------------------------------------
   function clock() {
     const el = $('[data-clock]');
     if (!el) return;
-    let fmt;
+    const tz = 'America/Vancouver';
+    let fmt, dayFmt, weekFmt, numFmt;
     try {
-      fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Vancouver', hour: 'numeric', minute: '2-digit' });
+      fmt = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
+      dayFmt = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' });
+      weekFmt = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long' });
+      numFmt = new Intl.DateTimeFormat('en-US', { timeZone: tz, day: 'numeric' });
     } catch {
       return;
     }
+    const hm = document.createElement('span');
+    const ampm = document.createElement('span');
+    const date = document.createElement('span');
+    ampm.className = 'statusbar__ampm';
+    date.className = 'statusbar__date';
+    el.replaceChildren(hm, ampm, date);
     const tick = () => {
-      const full = fmt.format(new Date());
-      el.textContent = full.replace(/\s?[AP]M$/i, '');
+      const now = new Date();
+      const full = fmt.format(now);
+      const parts = /^(.*?)\s?([AP]M)$/i.exec(full);
+      hm.textContent = parts ? parts[1] : full;
+      ampm.textContent = parts ? ` ${parts[2]}` : '';
+      date.textContent = dayFmt.format(now).replace(',', '');
       el.setAttribute('aria-label', `${full} in Vancouver. Back to the top`);
+      $$('[data-cal-week]').forEach((n) => (n.textContent = weekFmt.format(now)));
+      $$('[data-cal-day]').forEach((n) => (n.textContent = numFmt.format(now)));
     };
     tick();
     setInterval(tick, 15000);
@@ -91,10 +108,17 @@
     }
     let lastY = window.scrollY;
     let queued = false;
+    // On iPad sizes the bar is a Dock, which always stays full size.
+    const dock = window.matchMedia('(min-width: 768px)');
     const expand = () => bar.classList.remove('is-min');
     const check = () => {
       queued = false;
       const y = window.scrollY;
+      if (dock.matches) {
+        expand();
+        lastY = y;
+        return;
+      }
       const hasCurrent = tabs.some((a) => a.getAttribute('aria-current') === 'true');
       if (y > lastY + 6 && y > 400 && hasCurrent) bar.classList.add('is-min');
       else if (y < lastY - 6 || y < 200) expand();
@@ -214,8 +238,37 @@
     });
   }
 
-  // --- wedding.jpg's right-click menu ------------------------------------------------------------------------------
+  // --- The wedding photo: tap it to see it bigger. On a computer, right-click (or long-press) it for the iPad menu ---
   function contextMenu() {
+    const file = $('.file');
+    const menu = file && $('.ctx', file);
+    const open = $('[data-file-open]');
+    open?.addEventListener('click', () => $('#photo-wedding')?.click());
+    if (file && menu) {
+      const close = (focusBack) => {
+        if (!file.classList.contains('is-menu')) return;
+        file.classList.remove('is-menu');
+        if (focusBack) open?.focus();
+      };
+      file.addEventListener('contextmenu', (e) => {
+        if (!wide.matches) return;
+        e.preventDefault();
+        // Bring it in front of the widgets around it, so the menu isn't hidden underneath.
+        file.style.zIndex = String(window.ajFront?.() ?? 60);
+        file.classList.add('is-menu');
+        $('button', menu)?.focus({ preventScroll: true });
+      });
+      document.addEventListener('pointerdown', (e) => !menu.contains(e.target) && close(false));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && close(true));
+      menu.addEventListener('click', () => close(false));
+      menu.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        const items = $$('button', menu);
+        const at = items.indexOf(document.activeElement);
+        items[(at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      });
+    }
     $$('[data-ctx]').forEach((item) => {
       item.addEventListener('click', async () => {
         const what = item.dataset.ctx;
@@ -298,6 +351,158 @@
     select('all');
   }
 
+  // --- Brand videos: an iOS-style video player for their sponsored reels -----------------------------------------
+  // The list in the page says which videos there are (data-file = assets/video/<name>.mp4 and .webp). Nothing loads
+  // until someone presses play. Only one thing plays at a time: the video and the music box stop each other.
+  function brandReels() {
+    const box = $('[data-reel]');
+    const video = $('[data-reel-video]', box || document);
+    const items = box ? $$('[data-reel-list] a', box) : [];
+    if (!box || !video || !items.length) return;
+    const screen = $('[data-reel-screen]', box);
+    const list = $('[data-reel-list]', box);
+    const menuBtn = $('[data-reel-menu]', box);
+    const toggle = $('[data-reel-toggle]', box);
+    const mute = $('[data-reel-mute]', box);
+    const seek = $('[data-reel-seek]', box);
+    const ui = $('[data-reel-ui]', box);
+    const out = {
+      brand: $('[data-reel-brand]', box),
+      what: $('[data-reel-what]', box),
+      count: $('[data-reel-count]', box),
+      now: $('[data-reel-now]', box),
+      left: $('[data-reel-left]', box),
+      ig: $('[data-reel-ig]', box),
+    };
+    video.removeAttribute('controls');
+    box.classList.add('is-custom');
+
+    let index = Math.max(0, items.findIndex((a) => a.hasAttribute('data-start')));
+    let hideTimer = 0;
+    const time = (s) => {
+      const t = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
+      return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+    };
+    const paint = () => {
+      const d = video.duration;
+      const p = Number.isFinite(d) && d > 0 ? video.currentTime / d : 0;
+      seek.value = String(Math.round(p * 1000));
+      seek.style.setProperty('--p', `${(p * 100).toFixed(2)}%`);
+      out.now.textContent = time(video.currentTime);
+      out.left.textContent = `-${time((Number.isFinite(d) ? d : 0) - video.currentTime)}`;
+    };
+    const showUi = () => {
+      box.classList.add('is-ui');
+      clearTimeout(hideTimer);
+      if (!video.paused) hideTimer = setTimeout(() => box.classList.remove('is-ui'), 2600);
+    };
+    const load = (n, autoplay) => {
+      index = (n + items.length) % items.length;
+      const a = items[index];
+      const file = a.dataset.file;
+      video.poster = `assets/video/${file}.webp`;
+      video.src = `assets/video/${file}.mp4`;
+      out.brand.textContent = $('strong', a).textContent;
+      out.what.textContent = $('span', a).textContent;
+      out.count.textContent = `${index + 1} / ${items.length}`;
+      out.ig.href = a.href;
+      video.setAttribute('aria-label', `${$('strong', a).textContent} video: ${$('span', a).textContent}`);
+      items.forEach((x, k) => x.setAttribute('aria-current', k === index ? 'true' : 'false'));
+      paint();
+      if (autoplay) video.play().catch(() => {});
+    };
+    const closeList = (focusBack) => {
+      if (list.hidden) return;
+      list.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+      if (focusBack) menuBtn.focus();
+    };
+
+    toggle.addEventListener('click', () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+    $('[data-reel-prev]', box).addEventListener('click', () => load(index - 1, !video.paused));
+    $('[data-reel-next]', box).addEventListener('click', () => load(index + 1, !video.paused));
+    mute.addEventListener('click', () => {
+      video.muted = !video.muted;
+      mute.setAttribute('aria-pressed', String(video.muted));
+      mute.setAttribute('aria-label', video.muted ? 'Sound on' : 'Sound off');
+      $('use', mute)?.setAttribute('href', video.muted ? '#speaker-off' : '#speaker');
+    });
+    $('[data-reel-full]', box).addEventListener('click', () => {
+      if (screen.requestFullscreen) screen.requestFullscreen().catch(() => {});
+      else if (screen.webkitRequestFullscreen) screen.webkitRequestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iPhone
+    });
+    seek.addEventListener('input', () => {
+      const d = video.duration;
+      if (Number.isFinite(d) && d > 0) video.currentTime = (Number(seek.value) / 1000) * d;
+      paint();
+      showUi();
+    });
+    menuBtn.addEventListener('click', () => {
+      const open = list.hidden;
+      list.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        showUi();
+        clearTimeout(hideTimer);
+        items[index].scrollIntoView({ block: 'nearest' });
+        items[index].focus({ preventScroll: true });
+      }
+    });
+    items.forEach((a, k) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeList(false);
+        load(k, true);
+        toggle.focus({ preventScroll: true });
+      }),
+    );
+    list.addEventListener('keydown', (e) => {
+      const at = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') closeList(true);
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!list.hidden && !list.contains(e.target) && !menuBtn.contains(e.target)) closeList(false);
+    });
+
+    // Tapping the video while it plays brings the controls back (and a second tap pauses it).
+    ui.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, .reel__brand, .reel__scrub')) return;
+      if (!video.paused && box.classList.contains('is-ui')) video.pause();
+      else showUi();
+    });
+    box.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && showUi());
+    box.addEventListener('focusin', showUi);
+
+    video.addEventListener('play', () => {
+      box.classList.add('is-playing');
+      toggle.setAttribute('aria-label', 'Pause');
+      $('use', toggle)?.setAttribute('href', '#pause');
+      document.dispatchEvent(new CustomEvent('aj:media', { detail: 'reel' }));
+      showUi();
+    });
+    video.addEventListener('pause', () => {
+      box.classList.remove('is-playing');
+      toggle.setAttribute('aria-label', 'Play');
+      $('use', toggle)?.setAttribute('href', '#play');
+      showUi();
+    });
+    video.addEventListener('ended', () => load(index + 1, true));
+    video.addEventListener('timeupdate', paint);
+    video.addEventListener('loadedmetadata', paint);
+    document.addEventListener('aj:media', (e) => e.detail !== 'reel' && video.pause());
+    document.addEventListener('visibilitychange', () => document.hidden && video.pause());
+    // Like iOS: a video you scroll away from stops.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => !entry.isIntersecting && video.pause(), { threshold: 0.15 }).observe(box);
+    }
+    load(index, false);
+  }
+
   // --- Music box: a short tune on the five-note scale that Korean folk songs and many Andean melodies share -------
   // Made in the browser (no sound file); it only plays after a tap.
   function musicBox() {
@@ -377,6 +582,7 @@
         }
       }, 400);
       playing = true;
+      document.dispatchEvent(new CustomEvent('aj:media', { detail: 'music' }));
       player.classList.add('is-playing');
       btn.setAttribute('aria-pressed', 'true');
       btn.setAttribute('aria-label', 'Pause the music box');
@@ -384,5 +590,6 @@
     };
     btn.addEventListener('click', () => (playing ? stop() : play()));
     document.addEventListener('visibilitychange', () => document.hidden && playing && stop());
+    document.addEventListener('aj:media', (e) => e.detail !== 'music' && playing && stop());
   }
 })();

@@ -1,4 +1,5 @@
-/* Andrea & Jeff website: their media kit as an iPhone screen collage, in the iOS 26 "Liquid Glass" style (Apple's
+/* Andrea & Jeff website: their media kit as an iPad desktop (iPadOS 26) on computers and tablets and an iPhone home
+   screen on phones, in Apple's "Liquid Glass" style (Apple's
    current design: translucent glass controls floating over the content, capsule buttons, very round corners, the
    San Francisco font on Apple devices). Korea (top, About, Community) and Colombia (Audience to the end) keep their
    own colours and night pictures; the status bar, app cards, widgets and the tab bar tie the two together. Fonts are bundled (assets/fonts), so nothing loads from outside. */
@@ -229,6 +230,10 @@ svg:has(> use[href='#taegeuk']) {
 }
 .statusbar__time:hover {
   background: rgba(255, 255, 255, 0.14);
+}
+.statusbar__ampm,
+.statusbar__date {
+  display: none;
 }
 .statusbar__icons {
   justify-self: end;
@@ -466,9 +471,19 @@ svg:has(> use[href='#taegeuk']) {
   gap: 16px;
   align-items: start;
 }
-.desk__in > * {
+.desk__in .desk__item {
   grid-column: 1 / -1;
   min-width: 0;
+}
+/* The two halves of the desktop (the app windows and the home screen) only exist as such on big screens; below
+   that their pieces join one grid. */
+.desk__apps,
+.desk__home {
+  display: contents;
+}
+/* The Notes title bar only shows when the title sits in a window (iPad and bigger). */
+.desk__bar {
+  display: none;
 }
 .js .desk__item {
   animation: pop-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
@@ -740,69 +755,276 @@ svg:has(> use[href='#taegeuk']) {
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* Widgets */
-.widget {
-  display: grid;
-  gap: 4px;
-  padding: 16px;
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: var(--glass-edge), var(--glass-shadow);
-  transition: scale 0.3s var(--spring);
-  font-size: 13px;
-  text-decoration: none;
-}
-.widget__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.widget__ico {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--co-red);
+/* Brand videos: an iOS 26 video player. Dark Liquid Glass controls float over the video and fade away while it
+   plays (tap to bring them back). Without scripts the browser's own player controls show instead. */
+.reel__screen {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #000;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.5);
+  isolation: isolate;
   color: #fff;
 }
-.widget__ico svg {
+.reel__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.reel__ui {
+  display: none;
+}
+.reel.is-custom .reel__ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.6) 100%);
+  transition: opacity 0.35s ease;
+}
+.reel.is-playing:not(.is-ui) .reel__ui {
+  opacity: 0;
+  cursor: none;
+}
+.reel.is-playing:not(.is-ui) .reel__ui * {
+  pointer-events: none;
+}
+.reel__glass {
+  border: 0;
+  color: #fff;
+  background: rgba(36, 36, 40, 0.42);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.reel__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.reel__brand {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 14px 8px;
+  border-radius: 20px;
+  background: rgba(36, 36, 40, 0.42);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+}
+.reel__brand strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.reel__brand span {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.8);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.reel__round,
+.reel__big {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    scale 0.3s var(--spring),
+    background 0.15s;
+}
+.reel__round {
+  width: 40px;
+  height: 40px;
+}
+.reel__round svg {
+  width: 18px;
+  height: 18px;
+}
+.reel__big {
+  width: 68px;
+  height: 68px;
+}
+.reel__big svg {
+  width: 30px;
+  height: 30px;
+}
+.reel:not(.is-playing) .reel__big svg {
+  translate: 2px 0;
+}
+.reel__round:hover,
+.reel__big:hover {
+  background: rgba(64, 64, 70, 0.55);
+}
+.reel__round:active,
+.reel__big:active {
+  scale: 0.9;
+}
+.reel__mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.reel__bottom {
+  display: grid;
+  gap: 8px;
+}
+.reel__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reel__row .reel__round {
+  width: 36px;
+  height: 36px;
+}
+.reel__row .reel__round svg {
   width: 16px;
   height: 16px;
 }
-.widget__count {
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1;
+.reel__count {
+  margin-right: auto;
+  padding-left: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
 }
-.widget__name {
-  margin-bottom: 2px;
-  font-weight: 700;
-  color: var(--co-red);
-}
-.widget__line {
+.reel__scrub {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding-top: 4px;
-  border-top: 1px solid rgba(0, 0, 0, 0.07);
-  color: var(--text);
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.9);
 }
-.widget__line::before {
-  content: '';
-  flex: none;
-  width: 11px;
-  height: 11px;
-  border: 1.5px solid #c7c7cc;
+.reel__scrub:has(input:focus-visible) {
+  outline: 2px solid var(--imessage);
+  outline-offset: 2px;
+}
+.reel__scrub input {
+  --p: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.reel__scrub input:focus {
+  outline: none;
+}
+.reel__scrub input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #fff var(--p), rgba(255, 255, 255, 0.3) var(--p));
+}
+.reel__scrub input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
   border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  -webkit-appearance: none;
+  appearance: none;
+  scale: 0;
+  transition: scale 0.25s var(--spring);
 }
-.widget--list:hover {
-  scale: 1.02;
+.reel__scrub:hover input::-webkit-slider-thumb,
+.reel__scrub input:active::-webkit-slider-thumb,
+.reel__scrub input:focus-visible::-webkit-slider-thumb {
+  scale: 1;
 }
-.widget--list:active {
-  scale: 0.97;
+.reel__scrub input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.reel__scrub input::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: #fff;
+}
+.reel__scrub input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+/* The list of every brand video: an iOS menu that opens from the list button. */
+.reel__list {
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  left: 10px;
+  z-index: 2;
+  max-height: calc(100% - 124px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(255, 255, 255, 0.84);
+  transform-origin: top right;
+  animation: reel-menu 0.4s var(--spring) both;
+}
+.reel__list[hidden] {
+  display: none;
+}
+.reel__list a {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  padding: 8px 36px 8px 12px;
+  white-space: normal;
+}
+.reel__list strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+.reel__list span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label2);
+}
+.reel__list a[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  width: 6px;
+  height: 11px;
+  margin-top: -7px;
+  border-right: 2.2px solid var(--blue);
+  border-bottom: 2.2px solid var(--blue);
+  rotate: 45deg;
+}
+@keyframes reel-menu {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
 }
 /* iMessage bubble */
 .bubble {
@@ -833,40 +1055,10 @@ svg:has(> use[href='#taegeuk']) {
 .bubble span {
   display: inline-block;
 }
-
-/* The spinning wait cursor's cousin: the classic spinner */
-.spinner {
-  position: relative;
-  width: 44px;
-  height: 44px;
-}
-.spinner i {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 4px;
-  height: 12px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: #8e8e93;
-  transform-origin: 2px 22px;
-  animation: spin-fade 0.8s linear infinite;
-}
-.spinner i:nth-child(1) { rotate: 0deg; animation-delay: -0.7s; }
-.spinner i:nth-child(2) { rotate: 45deg; animation-delay: -0.6s; }
-.spinner i:nth-child(3) { rotate: 90deg; animation-delay: -0.5s; }
-.spinner i:nth-child(4) { rotate: 135deg; animation-delay: -0.4s; }
-.spinner i:nth-child(5) { rotate: 180deg; animation-delay: -0.3s; }
-.spinner i:nth-child(6) { rotate: 225deg; animation-delay: -0.2s; }
-.spinner i:nth-child(7) { rotate: 270deg; animation-delay: -0.1s; }
-.spinner i:nth-child(8) { rotate: 315deg; animation-delay: 0s; }
-@keyframes spin-fade {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.15;
-  }
+.bubble .bubble__app,
+.bubble .bubble__from,
+.bubble .bubble__time {
+  display: none;
 }
 
 /* Alert: iOS 26 style, very round, with capsule buttons */
@@ -934,9 +1126,17 @@ svg:has(> use[href='#taegeuk']) {
   justify-items: center;
   gap: 10px;
 }
+.file {
+  position: relative;
+}
 .file__doc {
+  display: block;
   width: 64px;
   height: 64px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: scale 0.3s var(--spring);
   overflow: hidden;
   border-radius: 22.37%;
   background: #fff;
@@ -947,6 +1147,16 @@ svg:has(> use[href='#taegeuk']) {
   height: 100%;
   object-fit: cover;
 }
+.file__doc:hover {
+  scale: 1.06;
+}
+.file__doc:active {
+  scale: 0.92;
+}
+.file__doc:focus-visible {
+  outline: 3px solid rgba(0, 122, 255, 0.75);
+  outline-offset: 3px;
+}
 .file__name {
   font-size: 12.5px;
   font-weight: 500;
@@ -954,7 +1164,7 @@ svg:has(> use[href='#taegeuk']) {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 .ctx {
-  display: flex;
+  display: none;
   flex-direction: column;
   width: 100%;
   padding: 6px;
@@ -991,103 +1201,189 @@ svg:has(> use[href='#taegeuk']) {
   opacity: 0.8;
 }
 
-/* Phones: one column, small things side by side */
-.desk__in > .desk__title {
+/* Phones: one column, small things side by side, like an iPhone home screen */
+.desk__in .desk__title {
   order: 0;
 }
 .desk__title .desk__sub {
   margin-top: 20px;
 }
-.desk__in > .notif { order: 1; }
-.desk__in > .win--preview { order: 2; }
-.desk__in > .bubble { order: 3; }
-.desk__in > .alert { order: 4; }
-.desk__in > .cc { order: 5; }
-.desk__in > .desk__menu { order: 6; }
-.desk__in > .widget--list { order: 7; }
-.desk__in > .folder,
-.desk__in > .file { order: 9; grid-column: span 1; justify-self: center; }
-.desk__in > .file { width: auto; }
-.desk__in > .spinner,
-.desk__in > .file .ctx {
-  display: none;
-}
-.desk__in > .bubble {
+.desk__in .notif { order: 1; }
+.desk__in .win--preview { order: 2; }
+.desk__in .bubble { order: 3; }
+.desk__in .alert { order: 4; }
+.desk__in .cc { order: 5; }
+.desk__in .reel { order: 2; width: min(100%, 330px); justify-self: center; }
+/* The calendar is a small widget (two by two icons) with the four app icons beside it. */
+.desk__in .cal { order: 8; grid-column: span 2; grid-row: span 2; }
+.desk__in .folder,
+.desk__in .file { order: 9; grid-column: span 1; justify-self: center; }
+.desk__in .file { width: auto; }
+.desk__in .bubble {
   margin: -6px 0 0 8px;
+}
+
+/* Calendar widget */
+.cal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 150px;
+  padding: 14px 16px 16px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), var(--glass-shadow);
+  color: var(--ink);
+}
+.cal__date {
+  display: grid;
+}
+.cal__week {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ff3b30;
+}
+.cal__day {
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.cal__event {
+  display: grid;
+  gap: 2px;
+  padding-left: 8px;
+  border-left: 3px solid #ff3b30;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.cal__note {
+  font-weight: 600;
+}
+.cal__place {
+  color: var(--label2);
 }
 
 /* Tablets: two columns */
 @media (min-width: 640px) {
-  .desk__in > .notif,
-  .desk__in > .cc,
-  .desk__in > .alert,
-  .desk__in > .desk__menu,
-  .desk__in > .widget--list {
+  /* Smaller pieces fill the space beside taller ones (the video player), like widgets on a home screen. */
+  .desk__in {
+    grid-auto-flow: row dense;
+  }
+  .desk__in .notif,
+  .desk__in .cc,
+  .desk__in .alert {
     grid-column: span 2;
   }
-  .desk__in > .alert {
+  .desk__in .reel {
+    grid-column: span 2;
+    grid-row: span 4;
+    width: min(100%, 340px);
+  }
+  .desk__in .alert {
     order: 2;
   }
-  .desk__in > .win--preview {
+  .desk__in .win--preview {
     order: 3;
   }
-  .desk__in > .bubble {
+  .desk__in .bubble {
     order: 4;
   }
 }
 
-/* Big screens: the collage. Everything sits where its --x / --y / --w say, and can be dragged around. */
+/* Big screens: the iPad desktop. App windows on the left (Notes, then Photos a little lower and to the right, as
+   if opened after it), the home screen on the right on a four-column grid. Everything can be dragged around. */
 @media (min-width: 1100px) {
   .desk {
-    padding: 78px 24px 40px;
+    padding: 66px 24px 120px;
   }
   .desk__in {
-    display: block;
-    height: 1060px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 3vw, 44px);
   }
-  .desk__in > * {
-    position: absolute;
-    left: var(--x, 0);
-    top: var(--y, 0);
-    width: var(--w, auto);
+  .desk__apps {
+    display: grid;
+    align-content: start;
+  }
+  .desk__home {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 14px;
+    align-content: start;
+    align-items: start;
+  }
+  .desk__in .desk__item {
+    position: relative;
+    order: 0;
     margin: 0;
     translate: var(--dx, 0) var(--dy, 0);
   }
-  .desk__in > .bubble {
-    margin: 0;
+  .desk__apps .desk__item {
+    grid-column: 1;
   }
-  .desk__in > .spinner {
-    display: block;
-    width: 44px;
+  .desk__apps .win--preview {
+    width: 86%;
+    margin: -30px 0 0 12%;
   }
-  .desk__in > .file .ctx {
-    display: flex;
+  .desk__home .notif,
+  .desk__home .bubble.desk__item,
+  .desk__home .alert {
+    grid-column: 1 / -1;
   }
-  .desk__in > .file {
-    width: 200px;
+  .desk__home .reel {
+    grid-column: 1 / 3;
+    grid-row: 3 / span 4;
+    width: auto;
+    justify-self: stretch;
   }
-  .desk__in > .file .file__doc {
-    width: 132px;
-    height: 160px;
-    border-radius: 20px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  .desk__home .folder--kr { grid-column: 3; grid-row: 3; }
+  .desk__home .folder--co { grid-column: 4; grid-row: 3; }
+  .desk__home .cal { grid-column: 3 / 5; grid-row: 4; min-height: 0; }
+  .desk__home .cc { grid-column: 3 / 5; grid-row: 5; }
+  .desk__home .file { grid-column: 3; grid-row: 6; }
+  .desk__home .folder--scroll { grid-column: 4; grid-row: 6; }
+  .desk__home .alert { grid-row: 7; }
+  /* A wide calendar widget: the date on the left, the event on the right. */
+  .desk__home .cal {
+    flex-direction: row;
+    align-items: center;
   }
-  .desk__in > .file .file__name {
-    display: none;
+  .desk__home .cal__event {
+    flex: 1;
   }
   .headline {
     padding: 0;
-    font-size: clamp(5.4rem, 8.6vw, 8rem);
+    font-size: clamp(4.2rem, 6.8vw, 6.6rem);
   }
   .desk__sub {
     font-size: 18px;
+  }
+  /* Right-click (or long-press) the wedding photo: the iPad menu opens under it. */
+  .file.is-menu .ctx {
+    position: absolute;
+    top: calc(100% - 14px);
+    left: 50%;
+    z-index: 30;
+    display: flex;
+    width: 214px;
+    background: rgba(255, 255, 255, 0.88);
+    translate: -50% 0;
+    animation: reel-menu 0.35s var(--spring) both;
+    transform-origin: top center;
+  }
+  .file.is-menu .file__doc {
+    scale: 1.12;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   }
   .can-drag [data-drag] {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
   }
-  .can-drag [data-drag]:not(.win),
+  .can-drag [data-drag]:not(.win, .reel, .desk__title),
   .can-drag [data-drag-handle] {
     cursor: grab;
   }
@@ -1210,9 +1506,6 @@ svg:has(> use[href='#taegeuk']) {
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
-.night .spinner i {
-  background: #e5e5ea;
-}
 .night .zone__head .zone__kicker {
   color: rgba(255, 255, 255, 0.78);
 }
@@ -1224,7 +1517,8 @@ svg:has(> use[href='#taegeuk']) {
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- App cards: iPhone apps with very round corners and a centered title (no Mac window buttons) ------- */
+/* ---------- App cards: iPhone apps with very round corners and a centered title; on iPad sizes they turn into
+   iPadOS 26 windows with the three window buttons and a resize corner (see "iPad" above) ----------------------- */
 .win {
   position: relative;
   overflow: hidden;
@@ -3139,6 +3433,354 @@ svg:has(> use[href='#taegeuk']) {
 }
 .mail__send:active {
   scale: 0.9;
+}
+
+/* ---------- iPad (iPadOS 26): from tablet size up the phone becomes an iPad --------------------------------------
+   Last in the file on purpose, so these win over the iPhone styles above. */
+@media (min-width: 768px) {
+  :root {
+    --tabbar-h: 80px;
+  }
+  /* Status bar: time (with AM/PM) and date on the left, Wi-Fi and battery on the right; iPads have no Dynamic
+     Island and no phone signal. */
+  .statusbar {
+    height: 40px;
+  }
+  .statusbar__time {
+    font-size: 15px;
+  }
+  .statusbar__ampm,
+  .statusbar__date {
+    display: inline;
+  }
+  .statusbar__date {
+    margin-left: 6px;
+  }
+  .island,
+  .statusbar__signal {
+    display: none;
+  }
+  .statusbar__icons {
+    grid-column: 3;
+  }
+  /* Little messages drop down from the top as an iPad banner. */
+  .toast {
+    top: 10px;
+    padding: 12px 22px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    color: var(--ink);
+  }
+
+  /* Windows: the three window buttons on the left of the title bar, and the resize corner at the bottom right. */
+  .win,
+  .desk__title {
+    border-radius: 28px;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 28px 70px -14px rgba(0, 0, 0, 0.55);
+  }
+  .win__bar {
+    grid-template-columns: 76px minmax(0, 1fr) 76px;
+    height: 52px;
+    padding: 0 16px;
+  }
+  .win__bar::before {
+    content: '';
+    grid-row: 1;
+    grid-column: 1;
+    width: 52px;
+    height: 12px;
+    background:
+      radial-gradient(circle at 6px 6px, #ff5f57 5.5px, rgba(0, 0, 0, 0.12) 6px, transparent 6.5px),
+      radial-gradient(circle at 26px 6px, #febc2e 5.5px, rgba(0, 0, 0, 0.12) 6px, transparent 6.5px),
+      radial-gradient(circle at 46px 6px, #28c840 5.5px, rgba(0, 0, 0, 0.12) 6px, transparent 6.5px);
+  }
+  .win__bar--finder {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+  }
+  .win__bar--finder .win__title {
+    grid-column: 2;
+  }
+  .win::after,
+  .desk__title::after {
+    content: '';
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    z-index: 3;
+    width: 20px;
+    height: 20px;
+    border-right: 3.5px solid rgba(60, 60, 67, 0.3);
+    border-bottom: 3.5px solid rgba(60, 60, 67, 0.3);
+    border-bottom-right-radius: 20px;
+    pointer-events: none;
+  }
+  .win--preview::after {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* The title in a Notes window */
+  .desk__title {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    color: var(--ink);
+  }
+  .desk__bar {
+    display: grid;
+  }
+  .desk__note {
+    padding: 6px clamp(22px, 3vw, 40px) 40px;
+  }
+  .night .desk__title .headline {
+    color: var(--ink);
+    text-shadow: none;
+  }
+  .night .desk__title .headline__x {
+    color: var(--kr-red);
+  }
+  .night .desk__title .desk__sub {
+    max-width: 36em;
+    margin-top: 24px;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    color: var(--text);
+  }
+  .night .desk__title .desk__sub strong {
+    color: var(--ink);
+  }
+  .night .desk__title .desk__flags {
+    color: var(--gray);
+  }
+
+  /* "Hello!" arrives as a Messages banner, like the notification above it. */
+  .desk__in .bubble {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    justify-self: stretch;
+    margin: 0;
+    padding: 13px 16px;
+    border-radius: 28px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .desk__in .bubble::after {
+    display: none;
+  }
+  .desk__in .bubble .bubble__app {
+    display: grid;
+    grid-row: 1 / span 2;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 22.37%;
+    background: linear-gradient(#6af27a, #28c840);
+    color: #fff;
+  }
+  .bubble__app svg {
+    width: 24px;
+    height: 24px;
+  }
+  .desk__in .bubble .bubble__from {
+    display: block;
+    font-weight: 600;
+  }
+  .desk__in .bubble .bubble__time {
+    display: block;
+    font-size: 13px;
+    color: var(--label2);
+  }
+  .bubble__text {
+    grid-column: 2 / -1;
+  }
+  .desk__in .bubble {
+    grid-column: span 2;
+  }
+
+  /* Control Center becomes a Shortcuts widget: two coloured tiles. */
+  .cc {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    border-radius: 26px;
+  }
+  .cc__row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #3d8bff, #0a5fe0);
+  }
+  .cc__row + .cc__row {
+    background: linear-gradient(160deg, #3ddc6b, #1fa848);
+  }
+  .cc__row:hover {
+    filter: brightness(1.08);
+  }
+  .cc__dot,
+  .cc__dot--plain,
+  .cc__dot--green {
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .cc__txt span {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* The "Work with us" alert becomes a widget: no "Not now", the two buttons side by side. */
+  .alert {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    padding: 18px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+  }
+  .alert__icon,
+  .alert__title,
+  .alert__body {
+    grid-column: 1 / -1;
+  }
+  .alert__btn {
+    padding: 11px 12px;
+    font-size: 15px;
+  }
+  .alert [data-alert-close] {
+    display: none;
+  }
+
+  /* The tab bar becomes the iPad Dock: app icons on Liquid Glass, Mail after a divider, a dot under the section
+     you're in. It stays full size (no shrinking on iPad). */
+  .tabbar {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 0;
+    padding: 10px 12px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--glass-edge), 0 14px 40px rgba(0, 0, 0, 0.3);
+  }
+  .tabbar__tabs {
+    gap: 12px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .tab,
+  .tabbar.is-min .tab,
+  .tabbar.is-min .tab:not([aria-current='true']) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    min-width: 58px;
+    max-width: 58px;
+    height: 58px;
+    padding: 0;
+    overflow: visible;
+    border-radius: 22.37%;
+    background: var(--ico);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    color: #fff;
+    opacity: 1;
+  }
+  .tab::before,
+  .tabbar__mail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 45%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1.5px rgba(0, 0, 0, 0.14);
+    pointer-events: none;
+  }
+  .tab svg {
+    width: 30px;
+    height: 30px;
+  }
+  .tab span,
+  .tabbar.is-min .tab span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tab:hover,
+  .tab[aria-current='true'] {
+    background: var(--ico);
+    color: #fff;
+  }
+  .tab:hover {
+    scale: 1.08;
+  }
+  .tab[aria-current='true']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  }
+  .tab--home { --ico: linear-gradient(#ffd35c, #ff9500); }
+  .tab--about { --ico: linear-gradient(#fff, #ececf1); color: #ff2d55; }
+  .tab--about:hover,
+  .tab--about[aria-current='true'] { color: #ff2d55; }
+  .tab--community { --ico: linear-gradient(#5ac8fa, #0a7aff); }
+  .tab--audience { --ico: linear-gradient(#c56cf0, #5e5ce6); }
+  .tab--partners { --ico: linear-gradient(#5fd46d, #20a33f); }
+  .tab--plan { --ico: linear-gradient(#a9a9b0, #6c6c73); }
+  .tabbar__mail,
+  .tabbar.is-min .tabbar__mail {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    margin-left: 25px;
+    border-radius: 22.37%;
+    background: linear-gradient(#36a8ff, #0a6cf0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+  .tabbar__mail::before {
+    content: '';
+    position: absolute;
+    left: -13px;
+    top: 4px;
+    bottom: 4px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .tabbar__mail svg {
+    width: 30px;
+    height: 30px;
+  }
+  .tabbar__mail:hover {
+    scale: 1.08;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

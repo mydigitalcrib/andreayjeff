@@ -124,6 +124,10 @@
       </symbol>
       <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z" fill="currentColor" /></symbol>
       <symbol id="pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor" /></symbol>
+      <symbol id="backward" viewBox="0 0 24 24"><path d="M11.5 6v12L2.5 12ZM21.5 6v12l-9-6Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></symbol>
+      <symbol id="forward" viewBox="0 0 24 24"><path d="M12.5 6v12l9-6ZM2.5 6v12l9-6Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M3.5 9.5h3.5L12 5v14l-5-4.5H3.5Z" fill="currentColor" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="speaker-off" viewBox="0 0 24 24"><path d="M3.5 9.5h3.5L12 5v14l-5-4.5H3.5Z" fill="currentColor" /><path d="m15.5 9.5 5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
       <!-- iPhone-style (SF Symbols-like) icons for the status bar, tab bar and menus. -->
       <symbol id="house" viewBox="0 0 24 24"><path d="M12 3.2 2.8 11a1 1 0 0 0 1.3 1.5l.9-.7V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1v-8.2l.9.7A1 1 0 0 0 21.2 11Z" fill="currentColor" /></symbol>
       <symbol id="heart-fill" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.1 1.6-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z" fill="currentColor" /></symbol>
@@ -147,11 +151,13 @@
       <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="xmark" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
       <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.6c-5.1 0-9.2 3.4-9.2 7.6 0 2.4 1.3 4.5 3.4 5.9-.2 1.3-.9 2.5-1.9 3.4 1.9.1 3.7-.5 5.1-1.6.8.2 1.7.3 2.6.3 5.1 0 9.2-3.4 9.2-7.6S17.1 3.6 12 3.6Z" fill="currentColor" /></symbol>
       <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
     </svg>
 
-    <!-- The iPhone status bar: the time in Vancouver (tap it to go back to the top, like on an iPhone), the Dynamic
-         Island (tap it for the sections; little messages pop out of it too), then signal, Wi-Fi and battery. -->
+    <!-- The status bar: the time in Vancouver (tap it to go back to the top), then signal, Wi-Fi and battery. On
+         phones it's an iPhone's, with the Dynamic Island (tap it for the sections; little messages pop out of it too);
+         on bigger screens it's an iPad's: time and date on the left, no island. -->
     <header class="statusbar" data-bar>
       <a class="statusbar__time" href="#top" data-clock title="Time in Vancouver, where Andrea &amp; Jeff live">Vancouver</a>
       <div class="island" data-island>
@@ -194,114 +200,170 @@
       <div class="night" data-night>
       <div class="night__wall" aria-hidden="true"></div>
 
-      <!-- 1. The desktop -->
+      <!-- 1. The desktop: an iPad home screen (iPadOS 26). On the left, two app windows: Notes with the title and
+           Photos with the hanbok picture. On the right, the home screen: notifications, the brand-video player, app
+           icons and widgets on a grid, with the Dock at the bottom of the screen. Phones show the same pieces stacked,
+           like an iPhone home screen. On a computer the windows and widgets can be dragged around. -->
       <section class="desk" id="top" aria-labelledby="hero-title">
         <div class="desk__in" data-desk>
-          <div class="desk__title" style="--x: 0%; --y: 24px; --w: 56%">
-          <h1 class="headline" id="hero-title">
-            <span class="headline__l">Korean <span class="headline__x">×</span></span>
-            <span class="headline__l"><span class="sel">Colombian</span></span>
-            <span class="headline__l"><span class="pixel">Family</span><span class="visually-hidden"> creators</span></span>
-          </h1>
+          <div class="desk__apps">
+            <div class="desk__title desk__item" style="--i: 0" data-drag>
+              <div class="win__bar desk__bar" data-drag-handle aria-hidden="true"><span class="win__title">Notes</span></div>
+              <div class="desk__note">
+                <h1 class="headline" id="hero-title">
+                  <span class="headline__l">Korean <span class="headline__x">×</span></span>
+                  <span class="headline__l"><span class="sel">Colombian</span></span>
+                  <span class="headline__l"><span class="pixel">Family</span><span class="visually-hidden"> creators</span></span>
+                </h1>
 
-          <p class="desk__sub">
-            <span class="desk__flags"><svg class="flag-dot" aria-hidden="true"><use href="#taegeuk" /></svg><svg class="flag-dot" aria-hidden="true"><use href="#colombia" /></svg> Vancouver, Canada · @andreayjeff</span>
-            Family creators bringing <strong>Korean and Colombian cultures together</strong> through comedy, family, travel and
-            authentic storytelling.
-          </p>
-          </div>
-
-          <div class="notif desk__item" style="--x: 60%; --y: 0px; --w: 380px; --i: 1" data-drag role="status">
-            <svg class="notif__icon" aria-hidden="true"><use href="#heart" /></svg>
-            <p class="notif__title" data-greeting-box><span data-greeting>Andrea &amp; Jeff</span></p>
-            <p class="notif__time">now</p>
-            <p class="notif__body">Love. Culture. Family. 2.25M people follow along.</p>
-          </div>
-
-          <nav class="menu-pop desk__item desk__menu" style="--x: 58%; --y: 118px; --w: 250px; --i: 2" data-drag aria-label="Shortcuts">
-            <a href="#about"><svg aria-hidden="true"><use href="#globe" /></svg>Meet Andrea &amp; Jeff</a>
-            <a href="#community"><svg aria-hidden="true"><use href="#people" /></svg>Our community<kbd>2.25M</kbd></a>
-            <a href="#audience"><svg aria-hidden="true"><use href="#list" /></svg>Who's watching</a>
-            <a href="#partners"><svg aria-hidden="true"><use href="#photos" /></svg>Brands we've worked with</a>
-            <hr />
-            <a href="#plan"><svg aria-hidden="true"><use href="#sliders" /></svg>Plan a campaign…</a>
-            <a href="#work" data-contact-link><svg aria-hidden="true"><use href="#mail" /></svg>Email Michelle…</a>
-          </nav>
-
-          <a class="folder folder--kr desk__item" href="#about" style="--x: 80%; --y: 118px; --i: 3" data-drag>
-            <span class="folder__icon"><svg class="folder__glyph" aria-hidden="true"><use href="#taegeuk" /></svg></span>
-            <span class="folder__name">Korea</span>
-          </a>
-          <a class="folder folder--co desk__item" href="#audience" style="--x: 90%; --y: 118px; --i: 4" data-drag>
-            <span class="folder__icon" aria-hidden="true"></span>
-            <span class="folder__name">Colombia</span>
-          </a>
-
-          <div class="cc desk__item" style="--x: 79%; --y: 236px; --w: 220px; --i: 5" data-drag role="group" aria-label="Control Center">
-            <a class="cc__row" href="#about">
-              <span class="cc__dot cc__dot--plain"><svg aria-hidden="true"><use href="#globe" /></svg></span>
-              <span class="cc__txt"><strong>Languages</strong><span>EN · ES · KO</span></span>
-            </a>
-            <a class="cc__row" href="#plan">
-              <span class="cc__dot cc__dot--green"><svg aria-hidden="true"><use href="#check" /></svg></span>
-              <span class="cc__txt"><strong>Open to</strong><span>new partnerships</span></span>
-            </a>
-          </div>
-
-          <a class="widget widget--list desk__item" href="#why" style="--x: 58%; --y: 400px; --w: 196px; --i: 6" data-drag>
-            <span class="widget__top"><span class="widget__ico"><svg aria-hidden="true"><use href="#list" /></svg></span><span class="widget__count">5</span></span>
-            <span class="widget__name">Why brands work with us</span>
-            <span class="widget__line">Bilingual content</span>
-            <span class="widget__line">Viral storytelling</span>
-            <span class="widget__line">Cross-cultural audience</span>
-          </a>
-
-          <div class="win win--preview desk__item" style="--x: 0%; --y: 572px; --w: 52%; --i: 8" data-drag data-win>
-            <div class="win__bar" data-drag-handle>
-              <span class="win__title">Hanbok day.jpg</span>
+                <p class="desk__sub">
+                  <span class="desk__flags"><svg class="flag-dot" aria-hidden="true"><use href="#taegeuk" /></svg><svg class="flag-dot" aria-hidden="true"><use href="#colombia" /></svg> Vancouver, Canada · @andreayjeff</span>
+                  Family creators bringing <strong>Korean and Colombian cultures together</strong> through comedy, family, travel and
+                  authentic storytelling.
+                </p>
+              </div>
             </div>
-            <div class="win__body win__body--photo">
-              <button class="zoomable" type="button" data-zoom aria-label="See the photo bigger: Andrea and Jeff in hanbok under a cherry tree in bloom">
-                <img src="assets/img/hanbok-1352.jpg" srcset="assets/img/hanbok-800.jpg 800w, assets/img/hanbok-1352.jpg 1352w" sizes="(min-width: 1100px) 52vw, 94vw" width="1352" height="901" alt="Andrea and Jeff in traditional Korean hanbok under a cherry tree in bloom" data-full="assets/img/hanbok-1352.jpg" fetchpriority="high" />
-              </button>
-              <div class="player" data-player>
-                <span class="player__art" aria-hidden="true"><svg><use href="#heart" /></svg></span>
-                <span class="player__txt"><strong>Love, Culture, Family</strong><span>Andrea &amp; Jeff · music box</span></span>
-                <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <button class="player__b" type="button" aria-label="Play a little music box tune" aria-pressed="false" data-play><svg aria-hidden="true"><use href="#play" /></svg></button>
+
+            <div class="win win--preview desk__item" style="--i: 2" data-drag data-win>
+              <div class="win__bar" data-drag-handle>
+                <span class="win__title">Hanbok day.jpg</span>
+              </div>
+              <div class="win__body win__body--photo">
+                <button class="zoomable" type="button" data-zoom aria-label="See the photo bigger: Andrea and Jeff in hanbok under a cherry tree in bloom">
+                  <img src="assets/img/hanbok-1352.jpg" srcset="assets/img/hanbok-800.jpg 800w, assets/img/hanbok-1352.jpg 1352w" sizes="(min-width: 1100px) 46vw, 94vw" width="1352" height="901" alt="Andrea and Jeff in traditional Korean hanbok under a cherry tree in bloom" data-full="assets/img/hanbok-1352.jpg" fetchpriority="high" />
+                </button>
+                <div class="player" data-player>
+                  <span class="player__art" aria-hidden="true"><svg><use href="#heart" /></svg></span>
+                  <span class="player__txt"><strong>Love, Culture, Family</strong><span>Andrea &amp; Jeff · music box</span></span>
+                  <span class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <button class="player__b" type="button" aria-label="Play a little music box tune" aria-pressed="false" data-play><svg aria-hidden="true"><use href="#play" /></svg></button>
+                </div>
               </div>
             </div>
           </div>
 
-          <button class="bubble desk__item" type="button" style="--x: 46%; --y: 584px; --i: 9" data-drag data-bubble aria-label="Say hello in another language">
-            <span data-bubble-text>Hello! 👋</span>
-          </button>
-
-          <span class="spinner desk__item" style="--x: 56%; --y: 660px; --i: 10" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-
-          <div class="alert desk__item" style="--x: 62%; --y: 620px; --w: 250px; --i: 11" data-drag data-alert role="group" aria-labelledby="alert-title">
-            <svg class="alert__icon" aria-hidden="true"><use href="#heart" /></svg>
-            <p class="alert__title" id="alert-title">Work with Andrea &amp; Jeff?</p>
-            <p class="alert__body">Partnerships go through Michelle, their Talent Manager at Stride Talent.</p>
-            <a class="alert__btn alert__btn--blue" href="#plan">Plan a campaign</a>
-            <a class="alert__btn alert__btn--pink" href="#work" data-contact-link>Email Michelle</a>
-            <button class="alert__btn" type="button" data-alert-close>Not now</button>
-          </div>
-
-          <div class="file desk__item" style="--x: 84%; --y: 560px; --i: 12" data-drag>
-            <span class="file__doc" aria-hidden="true"><img src="assets/img/wedding.jpg" alt="" width="427" height="640" /></span>
-            <div class="ctx" role="menu" aria-label="Wedding photo">
-              <button type="button" role="menuitem" data-ctx="open">Open<svg aria-hidden="true"><use href="#expand" /></svg></button>
-              <button type="button" role="menuitem" data-ctx="photos">Show in Photos<svg aria-hidden="true"><use href="#photos" /></svg></button>
-              <button type="button" role="menuitem" data-ctx="copy">Copy Link<svg aria-hidden="true"><use href="#link" /></svg></button>
+          <div class="desk__home">
+            <div class="notif desk__item" style="--i: 1" data-drag role="status">
+              <svg class="notif__icon" aria-hidden="true"><use href="#heart" /></svg>
+              <p class="notif__title" data-greeting-box><span data-greeting>Andrea &amp; Jeff</span></p>
+              <p class="notif__time">now</p>
+              <p class="notif__body">Love. Culture. Family. 2.25M people follow along.</p>
             </div>
-            <span class="file__name">Wedding</span>
-          </div>
 
-          <a class="folder folder--scroll desk__item desk__scroll" href="#about" style="--x: 86%; --y: 880px; --i: 13">
-            <span class="folder__icon"><svg class="folder__glyph" aria-hidden="true"><use href="#chevron-down" /></svg></span>
-            <span class="folder__name">Scroll</span>
-          </a>
+            <button class="bubble desk__item" type="button" style="--i: 2" data-drag data-bubble aria-label="Say hello in another language">
+              <span class="bubble__app" aria-hidden="true"><svg><use href="#chat" /></svg></span>
+              <span class="bubble__from" aria-hidden="true">Andrea &amp; Jeff</span>
+              <span class="bubble__time" aria-hidden="true">now</span>
+              <span class="bubble__text" data-bubble-text>Hello! 👋</span>
+            </button>
+
+            <!-- Brand videos: their sponsored Instagram reels in an iOS-style video player. The files are in assets/video
+                 (H.264, 540×960, from their Instagram). Order = the list below; data-start marks the one shown first. -->
+            <section class="reel desk__item" style="--i: 3" data-drag data-reel aria-labelledby="reel-title">
+              <h2 class="visually-hidden" id="reel-title">Brand videos</h2>
+              <div class="reel__screen" data-reel-screen>
+                <video class="reel__video" src="assets/video/2026-11-26-taptap-send.mp4" poster="assets/video/2026-11-26-taptap-send.webp" preload="none" playsinline controls data-reel-video aria-label="Brand video"></video>
+                <div class="reel__ui" data-reel-ui>
+                  <div class="reel__top" data-drag-handle>
+                    <p class="reel__brand"><strong data-reel-brand>TapTap Send</strong><span data-reel-what>Christmas dinner bet · Nov 2026</span></p>
+                    <button class="reel__glass reel__round" type="button" aria-label="All brand videos" aria-expanded="false" aria-controls="reel-list" data-reel-menu><svg aria-hidden="true"><use href="#list" /></svg></button>
+                  </div>
+                  <div class="reel__mid">
+                    <button class="reel__glass reel__round" type="button" aria-label="Previous brand video" data-reel-prev><svg aria-hidden="true"><use href="#backward" /></svg></button>
+                    <button class="reel__glass reel__big" type="button" aria-label="Play" data-reel-toggle><svg aria-hidden="true"><use href="#play" /></svg></button>
+                    <button class="reel__glass reel__round" type="button" aria-label="Next brand video" data-reel-next><svg aria-hidden="true"><use href="#forward" /></svg></button>
+                  </div>
+                  <div class="reel__bottom">
+                    <div class="reel__row">
+                      <span class="reel__count" data-reel-count>2 / 21</span>
+                      <a class="reel__glass reel__round reel__ig" href="https://www.instagram.com/reel/DgOVN2kxFaN/" target="_blank" rel="noopener" aria-label="Watch on Instagram" data-reel-ig><svg aria-hidden="true"><use href="#ig" /></svg></a>
+                      <button class="reel__glass reel__round" type="button" aria-label="Sound off" aria-pressed="false" data-reel-mute><svg aria-hidden="true"><use href="#speaker" /></svg></button>
+                      <button class="reel__glass reel__round" type="button" aria-label="Full screen" data-reel-full><svg aria-hidden="true"><use href="#expand" /></svg></button>
+                    </div>
+                    <div class="reel__glass reel__scrub">
+                      <span data-reel-now>0:00</span>
+                      <input type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the video" data-reel-seek />
+                      <span data-reel-left>-0:00</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="menu-pop reel__list" id="reel-list" role="menu" aria-label="Brand videos" data-reel-list hidden>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DgxycqiM7RG/" data-file="2026-12-10-miniso-christmas"><strong>MINISO</strong><span>YOYO Christmas collection · Dec 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DgOVN2kxFaN/" data-file="2026-11-26-taptap-send" data-start><strong>TapTap Send</strong><span>Christmas dinner bet · Nov 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/Df5NWgazCXl/" data-file="2026-11-18-hbada"><strong>HBADA</strong><span>E3 Pro chair surprise · Nov 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/Dfkfag8soET/" data-file="2026-11-10-dealseek"><strong>DealSeek</strong><span>Korean mom, gift prices · Nov 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DfaJTEDsSX5/" data-file="2026-11-06-temu"><strong>Temu</strong><span>The $0 haul · Nov 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/De2Kuhgvg7E/" data-file="2026-10-23-deervalley"><strong>DeerValley</strong><span>Smart toilet surprise · Oct 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/Db6beYSSOTv/" data-file="2026-08-11-intent"><strong>Intent</strong><span>A surprise for Jeff's sister · Aug 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/Dbv5kVQMn_T/" data-file="2026-08-07-miniso-one-piece"><strong>MINISO</strong><span>One Piece surprise · Aug 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DaYeMM7P2Er/" data-file="2026-07-04-intent"><strong>Intent</strong><span>A Korean 70th birthday · Jul 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DZvMgQUMGIF/" data-file="2026-06-18-intent"><strong>Intent</strong><span>Live captions with the grandparents · Jun 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DYXr1DVPuaG/" data-file="2026-05-15-miniso-star-wars"><strong>MINISO</strong><span>Star Wars collection · May 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DVJszRukh2J/" data-file="2026-02-24-mureka"><strong>Mureka</strong><span>A song for our daughter · Feb 2026</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DRkePIakrRn/" data-file="2025-11-27-temu"><strong>Temu</strong><span>Unboxing haul · Nov 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DRU-Ag9D6Rx/" data-file="2025-11-21-miniso-zootopia"><strong>MINISO</strong><span>Disney Zootopia 2 unboxing · Nov 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DQmp5IRErvX/" data-file="2025-11-03-ugreen"><strong>UGREEN</strong><span>A home cloud (NAS) · Nov 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DQheqbSj98j/" data-file="2025-11-01-temu"><strong>Temu</strong><span>Jeff narrates the unboxing · Nov 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DQHviyhknlu/" data-file="2025-10-22-miniso-land"><strong>MINISO</strong><span>MINISO LAND unboxing · Oct 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DO9J_JBEtnl/" data-file="2025-09-23-gaeul-studio"><strong>Gaeul Studio</strong><span>Wedding photos in Korea · Sep 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DM-87pgyFHX/" data-file="2025-08-05-miniso-one-piece"><strong>MINISO</strong><span>One Piece surprise · Aug 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/DF_Eu0dzYI1/" data-file="2025-02-12-timekettle"><strong>Timekettle</strong><span>Translator earbuds · Feb 2025</span></a>
+                  <a role="menuitem" href="https://www.instagram.com/reel/C_i-PsDS-5B/" data-file="2024-09-05-engram"><strong>Engram</strong><span>Translation app · Sep 2024</span></a>
+                </div>
+              </div>
+            </section>
+
+            <a class="folder folder--kr desk__item" href="#about" style="--i: 4" data-drag>
+              <span class="folder__icon"><svg class="folder__glyph" aria-hidden="true"><use href="#taegeuk" /></svg></span>
+              <span class="folder__name">Korea</span>
+            </a>
+            <a class="folder folder--co desk__item" href="#audience" style="--i: 5" data-drag>
+              <span class="folder__icon" aria-hidden="true"></span>
+              <span class="folder__name">Colombia</span>
+            </a>
+
+            <!-- Calendar widget: today's date in Vancouver, and the Christmas countdown in December. -->
+            <div class="cal desk__item needs-js" style="--i: 6" data-drag role="group" aria-label="Calendar">
+              <span class="cal__date"><span class="cal__week" data-cal-week></span><span class="cal__day" data-cal-day></span></span>
+              <span class="cal__event"><span class="cal__note holiday-only" data-countdown></span><span class="cal__place">Vancouver, Canada</span></span>
+            </div>
+
+            <div class="cc desk__item" style="--i: 7" data-drag role="group" aria-label="Shortcuts">
+              <a class="cc__row" href="#about">
+                <span class="cc__dot cc__dot--plain"><svg aria-hidden="true"><use href="#globe" /></svg></span>
+                <span class="cc__txt"><strong>Languages</strong><span>EN · ES · KO</span></span>
+              </a>
+              <a class="cc__row" href="#plan">
+                <span class="cc__dot cc__dot--green"><svg aria-hidden="true"><use href="#check" /></svg></span>
+                <span class="cc__txt"><strong>Open to</strong><span>new partnerships</span></span>
+              </a>
+            </div>
+
+            <!-- The wedding photo: tap it to see it bigger; on a computer, right-click it for the iPad menu. -->
+            <div class="file desk__item" style="--i: 8" data-drag>
+              <button class="file__doc" type="button" aria-label="Wedding photo: see it bigger" data-file-open><img src="assets/img/wedding.jpg" alt="" width="427" height="640" /></button>
+              <div class="ctx" role="menu" aria-label="Wedding photo">
+                <button type="button" role="menuitem" data-ctx="open">Open<svg aria-hidden="true"><use href="#expand" /></svg></button>
+                <button type="button" role="menuitem" data-ctx="photos">Show in Photos<svg aria-hidden="true"><use href="#photos" /></svg></button>
+                <button type="button" role="menuitem" data-ctx="copy">Copy Link<svg aria-hidden="true"><use href="#link" /></svg></button>
+              </div>
+              <span class="file__name" aria-hidden="true">Wedding</span>
+            </div>
+
+            <a class="folder folder--scroll desk__item desk__scroll" href="#about" style="--i: 9">
+              <span class="folder__icon"><svg class="folder__glyph" aria-hidden="true"><use href="#chevron-down" /></svg></span>
+              <span class="folder__name">Scroll</span>
+            </a>
+
+            <div class="alert desk__item" style="--i: 10" data-drag data-alert role="group" aria-labelledby="alert-title">
+              <svg class="alert__icon" aria-hidden="true"><use href="#heart" /></svg>
+              <p class="alert__title" id="alert-title">Work with Andrea &amp; Jeff?</p>
+              <p class="alert__body">Partnerships go through Michelle, their Talent Manager at Stride Talent.</p>
+              <a class="alert__btn alert__btn--blue" href="#plan">Plan a campaign</a>
+              <a class="alert__btn alert__btn--pink" href="#work" data-contact-link>Email Michelle</a>
+              <button class="alert__btn" type="button" data-alert-close>Not now</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -701,15 +763,16 @@
     </div>
 
     <!-- The tab bar: floating Liquid Glass, like iOS 26. It shrinks while you scroll down and comes back when you
-         scroll up (or tap it). The round blue button beside it emails Michelle. -->
+         scroll up (or tap it). The round blue button beside it emails Michelle. On bigger screens the same links
+         are an iPad Dock: app icons, a dot under the section you're in, and Mail after the divider. -->
     <nav class="tabbar" aria-label="Jump to" data-tabbar>
       <div class="tabbar__tabs">
         <a class="tab tab--home" href="#top"><svg aria-hidden="true"><use href="#house" /></svg><span>Home</span></a>
-        <a class="tab" href="#about"><svg aria-hidden="true"><use href="#heart-fill" /></svg><span>About</span></a>
-        <a class="tab" href="#community"><svg aria-hidden="true"><use href="#people-fill" /></svg><span>Community</span></a>
-        <a class="tab" href="#audience"><svg aria-hidden="true"><use href="#chart-pie" /></svg><span>Audience</span></a>
-        <a class="tab" href="#partners"><svg aria-hidden="true"><use href="#bag" /></svg><span>Partners</span></a>
-        <a class="tab" href="#plan"><svg aria-hidden="true"><use href="#sliders" /></svg><span>Plan</span></a>
+        <a class="tab tab--about" href="#about"><svg aria-hidden="true"><use href="#heart-fill" /></svg><span>About</span></a>
+        <a class="tab tab--community" href="#community"><svg aria-hidden="true"><use href="#people-fill" /></svg><span>Community</span></a>
+        <a class="tab tab--audience" href="#audience"><svg aria-hidden="true"><use href="#chart-pie" /></svg><span>Audience</span></a>
+        <a class="tab tab--partners" href="#partners"><svg aria-hidden="true"><use href="#bag" /></svg><span>Partners</span></a>
+        <a class="tab tab--plan" href="#plan"><svg aria-hidden="true"><use href="#sliders" /></svg><span>Plan</span></a>
       </div>
       <a class="tabbar__mail" href="#work" data-contact-link aria-label="Email Michelle"><svg aria-hidden="true"><use href="#mail" /></svg></a>
     </nav>
